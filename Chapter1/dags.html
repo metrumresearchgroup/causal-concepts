@@ -322,17 +322,17 @@ Table&nbsp;2.1: Terms with different meanings in causal inference and pharmacome
 <tbody>
 <tr class="odd">
 <td>Exposure</td>
-<td>The variable whose causal effect is of interest, often denoted <span class="math inline">\(A\)</span>. It may be a dose, a concentration, a drug, a behavior, etc. Synonymous with “treatment”</td>
+<td>The variable whose causal effect is of interest, often denoted <span class="math inline">\(A\)</span>. It may be a dose, a concentration, a drug, a behavior, etc. Synonymous with “treatment”.</td>
 <td>Drug concentration in the body <span class="math inline">\(C(t)\)</span>, or a summary of the concentration–time profile over a dosing interval (<span class="math inline">\(AUC\)</span>, <span class="math inline">\(C_{max}\)</span>, <span class="math inline">\(C_{trough}\)</span>)</td>
 </tr>
 <tr class="even">
 <td>Treatment or Intervention</td>
-<td>Synonyms for exposure. It could correspond to a variable that is actually subject to manipulation, or to a merely hypothetical manipulation</td>
-<td>Typically a variable like dose that is actually subject to manipulation</td>
+<td>Synonyms for exposure. It could correspond to a variable that is actually subject to manipulation, or to a merely hypothetical manipulation.</td>
+<td>Typically a variable like dose that is actually subject to manipulation.</td>
 </tr>
 <tr class="odd">
 <td>Time-varying exposure</td>
-<td>An exposure whose value can change over follow-up, e.g.&nbsp;could be time-varying dose</td>
+<td>An exposure whose value can change over follow-up, e.g.&nbsp;could be time-varying dose.</td>
 <td>The concentration–time profile, <span class="math inline">\(C(t)\)</span>.</td>
 </tr>
 <tr class="even">
@@ -367,7 +367,7 @@ Figure&nbsp;2.4: Randomized controlled trial with a precision covariate <span cl
 </div>
 </div>
 <p>Because the trial was randomized, we know that neither <span class="math inline">\(L\)</span> nor <span class="math inline">\(U\)</span> is a cause of <span class="math inline">\(D\)</span>. Note that this important knowledge is conveyed in the graph by the <em>absence</em> of arrows into <span class="math inline">\(D\)</span>. This is a special case of a more general principle: depicted arrows merely indicate the plausibility of a causal relationship, while the most consequential assumptions are indicated by the arrows that are <em>not</em> there.</p>
-<p>Strictly from a causal inference perspective, there would be no need to adjust for either <span class="math inline">\(L\)</span> or <span class="math inline">\(U\)</span> in analyzing data from this RCT. Because <span class="math inline">\(D\)</span> and <span class="math inline">\(R\)</span> cannot have any common causes in this RCT setting, there can be no confounding, and there is therefore no need – again, from a causal inference perspective – for adjustment. However, this is a limited perspective that doesn’t tell the whole story. The special preoccupation of causal inference is <em>bias</em>, and there is no opportunity for bias due to confounding in the above scenario. On the other hand <em>precision</em> never ceases to important (even if our DAG has nothing to say about it), and precision in statistical estimation can often be improved by adjusting for covariates such as <span class="math inline">\(L\)</span>, even when such adjustment is not needed to remove bias. In the RCT context, such covariates are sometimes referred to as <em>precision</em> covariates. The special power of RCTs is that they result in marginally unbiased estimates of treatment effects, even if there are many unknown factors like <span class="math inline">\(U\)</span> that influence the response.</p>
+<p>Strictly from a causal inference perspective, there would be no need to adjust for either <span class="math inline">\(L\)</span> or <span class="math inline">\(U\)</span> in analyzing data from this RCT. Because <span class="math inline">\(D\)</span> and <span class="math inline">\(R\)</span> cannot have any common causes in this RCT setting, there can be no confounding, and there is therefore no need – again, from a causal inference perspective – for adjustment. However, this is a limited perspective that doesn’t tell the whole story. The special preoccupation of causal inference is <em>bias</em>, and there is no opportunity for bias due to confounding in the above scenario. On the other hand, <em>precision</em> never ceases to important (even if our DAG has nothing to say about it), and precision in statistical estimation can often be improved by adjusting for covariates such as <span class="math inline">\(L\)</span>, even when such adjustment is not needed to remove bias. In the RCT context, such covariates are sometimes referred to as <em>precision</em> covariates. The special power of RCTs is that they result in marginally unbiased estimates of treatment effects, even if there are many unknown factors like <span class="math inline">\(U\)</span> that influence the response.</p>
 </section>
 <section id="exposure-as-a-mediator-of-dose-response" class="level3" data-number="2.4.2">
 <h3 data-number="2.4.2" class="anchored" data-anchor-id="exposure-as-a-mediator-of-dose-response"><span class="header-section-number">2.4.2</span> Exposure as a Mediator of Dose-Response</h3>
@@ -387,7 +387,7 @@ Figure&nbsp;2.5: Dose (<span class="math inline">\(D\)</span>), exposure (<span 
 </div>
 </div>
 </div>
-<p>A direct path from <span class="math inline">\(D\)</span> to <span class="math inline">\(R\)</span> (bypassing <span class="math inline">\(E\)</span>) can be added to capture effects not mediated through the measured exposure. The total causal effect of <span class="math inline">\(D\)</span> on <span class="math inline">\(R\)</span> then decomposes as: <span class="math display">\[\text{Total effect} = \text{Direct effect } (D \to R) + \text{Indirect effect } (D \to E \to R).\]</span> This distinction matters in practice: when the measured exposure (e.g.&nbsp;plasma AUC) is a poor proxy for exposure at the site of action — such as the brain or lungs — the D-to-E-to-R path alone may not capture the full effect of dose on response. In such settings, estimating the total effect of <span class="math inline">\(D\)</span> on <span class="math inline">\(R\)</span> directly is a more robust target.</p>
+<p>A direct path from <span class="math inline">\(D\)</span> to <span class="math inline">\(R\)</span> (bypassing <span class="math inline">\(E\)</span>) can be added to capture effects not mediated through the measured exposure. The total causal effect of <span class="math inline">\(D\)</span> on <span class="math inline">\(R\)</span> then decomposes as: <span class="math display">\[\text{Total effect} = \text{Direct effect } (D \to R) + \text{Indirect effect } (D \to E \to R).\]</span> This distinction matters in practice: when the measured exposure (e.g.&nbsp;plasma AUC) is a poor proxy for exposure at the site of action — such as the brain or lungs — the D-to-E-to-R path alone may not capture the full effect of dose on response. In such settings, estimating the total effect of <span class="math inline">\(D\)</span> on <span class="math inline">\(R\)</span> directly is a more easily defensible (albeit less informative) goal.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-der-direct" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -405,7 +405,7 @@ Figure&nbsp;2.6: D-E-R DAG with a direct effect of dose on response that bypasse
 </section>
 <section id="exposure-response" class="level3" data-number="2.4.3">
 <h3 data-number="2.4.3" class="anchored" data-anchor-id="exposure-response"><span class="header-section-number">2.4.3</span> Exposure-Response</h3>
-<p>In some cases, e.g.&nbsp;for many systemically acting small molecules, there may be good reason to believe that systemic exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by <span class="citation" data-cites="Braniff2026-causalER">Braniff (<a href="../references.html#ref-Braniff2026-causalER" role="doc-biblioref">2026</a>)</span></p>
+<p>In some cases, e.g.&nbsp;for many systemically acting small molecules, there may be good reason to believe that systemic exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by <span class="citation" data-cites="Braniff2026-causalER">Braniff (<a href="../references.html#ref-Braniff2026-causalER" role="doc-biblioref">2026</a>)</span>.</p>
 <blockquote class="blockquote">
 <p>While dose is a natural intervention variable, dose–response inference is specific to the formulation, regimen, and delivery mechanism studied and does not generalize readily across many design dimensions relevant to development. A key contribution of ER analysis is the decomposition of the dose-exposure-response relation into two separable questions: is the dose achieving adequate exposure, and is that exposure sufficient to drive response? This decomposition enables modular optimization so that formulation, regimen, and delivery can be modified while maintaining clear exposure targets, guiding development across changing phases and populations.</p>
 </blockquote>

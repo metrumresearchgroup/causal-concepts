@@ -334,7 +334,7 @@ window.Quarto = {
 <li>Dealing with baseline confounding only. In this context, the proper “g-formula compliant” simulations can easily be coded up “by hand”, and there is no limitation of the types of models that we can use.<br>
 </li>
 <li>Dealing with time-varying confounding using discrete-time models. When time-varying confounding is in play, the proper “g-formula compliant” simulations are somewhat complex. Rather than code up these simulations “by hand”, we will use the R package <code>gfoRmula</code>, which facilitates these simulations for discrete-time models.</li>
-<li>It is important to note that g-formula is not an approach to modeling per se, but is rather a means of deriving inferences from fitted models (or from observed means, in the case of “plug-in” g-formula). Nonetheless, the current state of g-formula research does currently put some constraints on the types of models we can employ. In particular, it is still an open question how to apply g-formula with continuous time models, such as a standard population PKPD model <span class="citation" data-cites="Braniff2026-causalER">(<a href="../references.html#ref-Braniff2026-causalER" role="doc-biblioref">Braniff 2026</a>)</span>. Accordingly, we won’t attempt to treat these cases here.</li>
+<li>It is important to note that g-formula is not an approach to modeling per se, but is rather a means of deriving inferences from fitted models (or from observed means, in the case of “plug-in” g-formula). Nonetheless, the current state of g-formula research does put some constraints on the types of models we can employ. In particular, it is still an open question how to apply g-formula with continuous time models, such as a standard population PKPD model <span class="citation" data-cites="Braniff2026-causalER">(<a href="../references.html#ref-Braniff2026-causalER" role="doc-biblioref">Braniff 2026</a>)</span>. Accordingly, we won’t attempt to treat these cases here.</li>
 </ol>
 <p>As a reminder, we use “exposure” in the causal inference sense throughout this chapter (see <a href="../Chapter1/dags.html#sec-terminology" class="quarto-xref"><span>Section 2.3</span></a> and <a href="../Chapter1/dags.html#tbl-terminology" class="quarto-xref">Table&nbsp;<span>2.1</span></a>).</p>
 </section>
@@ -494,7 +494,7 @@ E[Y(a)] = \int E[Y \mid A = a, W = w] \, dF_W(w),
 <span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(DOSE) <span class="sc">|&gt;</span></span>
 <span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">Standardized =</span> <span class="fu">mean</span>(PRED))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
-<p>Note the <em>subjects</em> are fixed and only the <em>dose</em> changes across rows. Each target subject therefore appears once at every dose level. This is the counterfactual intervention “give everyone dose <span class="math inline">\(a\)</span>” applied to the model. To develop an intution for what the <code>cross-join</code> is accomplishing in the code above, take a look at <a href="https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf">Kat Hoffman’s excellent <em>Visual Guide to G-computation</em></a></p>
+<p>Note the <em>subjects</em> are fixed and only the <em>dose</em> changes across rows. Each target subject therefore appears once at every dose level. This is the counterfactual intervention “give everyone dose <span class="math inline">\(a\)</span>” applied to the model. To develop an intuition for what the <code>cross-join</code> is accomplishing in the code above, take a look at <a href="https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf">Kat Hoffman’s excellent <em>Visual Guide to G-computation</em></a> <span class="citation" data-cites="Hoffman2022-gcomp-visual">(<a href="../references.html#ref-Hoffman2022-gcomp-visual" role="doc-biblioref">Hoffman 2022</a>)</span>.</p>
 </section>
 <section id="comparing-the-estimates" class="level4" data-number="4.1.1.5">
 <h4 data-number="4.1.1.5" class="anchored" data-anchor-id="comparing-the-estimates"><span class="header-section-number">4.1.1.5</span> Comparing the estimates</h4>
@@ -583,7 +583,7 @@ Table&nbsp;4.1: Mean AUC by dose in the 50/50 target population: naive and stand
 <h3 data-number="4.2.1" class="anchored" data-anchor-id="example-illustrating-plug-in-g-formula"><span class="header-section-number">4.2.1</span> Example illustrating plug-in G-formula</h3>
 <p>In the preceding example, the key confounding variable, weight, was continuously valued. Similarly, in many the applications in this book, both the confounding variable(s) and the exposure variable(s) will be continuous, and we will model their effects (as we did in the preceding example), using parametric regression. When we implement g-formula using parametric regression models, we are using <em>parametric</em> g-formula, and that variant of g-formula will be our primary focus in this book.</p>
 <p>For didactic purposes however, it will be helpful to strip away the distraction of regression models as we begin our exploration of time-varying confounding. To do this, the following example implements the <em>plug-in</em> g-formula, which is a version of g-formula that can be computed using only the observed conditional means. The plug-in g-formula can only be used when all confounding variables and intervention variables are categorically valued. The following example is constructed to conform (somewhat artificially) to this requirement. The data are adapted from Table 21.1 in <span class="citation" data-cites="Hernan2024-whatif">Hernán and Robins (<a href="../references.html#ref-Hernan2024-whatif" role="doc-biblioref">2024</a>)</span>.</p>
-<p>In <span class="citation" data-cites="Hernan2024-whatif">Hernán and Robins (<a href="../references.html#ref-Hernan2024-whatif" role="doc-biblioref">2024</a>)</span> , the data are presented in the form of a summary table. The essential structure of that table is preserved below, albeit using variable names that correspond more closely to a standard pharmacometric problem in oncology<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. The original example is described as arising from a sequentially. Note that we have preserved the exorbitant sample sizes of the original example because we want to focus on issues of bias in estimation (without the distraction of precision issues, which become relevant at lower sample sizes.)</p>
+<p>In <span class="citation" data-cites="Hernan2024-whatif">Hernán and Robins (<a href="../references.html#ref-Hernan2024-whatif" role="doc-biblioref">2024</a>)</span> , the data are presented in the form of a summary table. The essential structure of that table is preserved below, albeit using variable names that correspond more closely to a standard pharmacometric problem in oncology<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. Note that we have preserved the exorbitant sample sizes of the original example because we want to focus on issues of bias in estimation (without the distraction of precision issues, which become relevant at lower sample sizes.)</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>summ_dat <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">DOSE =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">8</span>),</span>
@@ -592,20 +592,34 @@ Table&nbsp;4.1: Mean AUC by dose in the 50/50 target population: naive and stand
 <span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">AUC2 =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"high"</span>, <span class="st">"low"</span>), <span class="dv">4</span>),</span>
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="dv">100</span> <span class="sc">*</span> <span class="fu">c</span>(<span class="dv">24</span>, <span class="dv">16</span>, <span class="dv">24</span>, <span class="dv">96</span>, <span class="dv">48</span>, <span class="dv">32</span>, <span class="dv">16</span>, <span class="dv">64</span>), </span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">ORR =</span> <span class="fl">0.01</span> <span class="sc">*</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">84</span>, <span class="dv">52</span>, <span class="dv">76</span>, <span class="dv">44</span>), <span class="at">each =</span> <span class="dv">2</span>)</span>
-<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>summ_dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 8 × 6
+   DOSE AUC1  LOWNEUT AUC2      N   ORR
+  &lt;dbl&gt; &lt;chr&gt;   &lt;int&gt; &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;
+1     1 high        0 high   2400  0.84
+2     1 high        0 low    1600  0.84
+3     1 high        1 high   2400  0.52
+4     1 high        1 low    9600  0.52
+5     1 low         0 high   4800  0.76
+6     1 low         0 low    3200  0.76
+7     1 low         1 high   1600  0.44
+8     1 low         1 low    6400  0.44</code></pre>
+</div>
 </div>
 <p>In order to more easily analyze this data, we expand the summary table to one subject per row:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>subj_dat <span class="ot">&lt;-</span> summ_dat <span class="sc">|&gt;</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">N_RESP =</span> <span class="fu">round</span>(N <span class="sc">*</span> ORR)) <span class="sc">|&gt;</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="fu">rep</span>(<span class="fu">row_number</span>(), N)) <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, LOWNEUT, AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">RESP =</span> <span class="fu">as.integer</span>(<span class="fu">row_number</span>() <span class="sc">&lt;=</span> N_RESP)) <span class="sc">|&gt;</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">prop =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ID =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ID, DOSE, AUC1, LOWNEUT, AUC2, RESP)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>subj_dat <span class="ot">&lt;-</span> summ_dat <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">N_RESP =</span> <span class="fu">round</span>(N <span class="sc">*</span> ORR)) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice</span>(<span class="fu">rep</span>(<span class="fu">row_number</span>(), N)) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, LOWNEUT, AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">RESP =</span> <span class="fu">as.integer</span>(<span class="fu">row_number</span>() <span class="sc">&lt;=</span> N_RESP)) <span class="sc">|&gt;</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_sample</span>(<span class="at">prop =</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">ID =</span> <span class="fu">row_number</span>()) <span class="sc">|&gt;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ID, DOSE, AUC1, LOWNEUT, AUC2, RESP)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The subject-level data <code>subj_dat</code> describe a two-period study. Map the variables to the usual notation as follows:</p>
 <div id="tbl-two-period-vars" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -663,7 +677,7 @@ Table&nbsp;4.2: Variables in the two-period example and their notation.
 </div>
 </figure>
 </div>
-<p>Though it’s not obvious (yet) these data have been constructed so that exposure has no effect on response. However, we will willfully forget this fact when it comes time to draw the DAG, because in practice we would never know the true data generating mechanism. The DAG below, adapted from Figure 20.3 of <span class="citation" data-cites="Hernan2024-whatif">Hernán and Robins (<a href="../references.html#ref-Hernan2024-whatif" role="doc-biblioref">2024</a>)</span>, shows the assumed causal structure. <span class="math inline">\(U\)</span> is an unmeasured common cause of <span class="math inline">\(L_2\)</span> and <span class="math inline">\(Y\)</span> (for example, underlying disease severity).</p>
+<p>Though it’s not obvious (yet) these data have been constructed so that exposure has no effect on response. However, we will willfully forget this fact when it comes time to draw the DAG, because in practice we would never know the true data generating mechanism. The DAG below, adapted from Figure 20.3 of <span class="citation" data-cites="Hernan2024-whatif">Hernán and Robins (<a href="../references.html#ref-Hernan2024-whatif" role="doc-biblioref">2024</a>)</span>, shows the assumed causal structure. <span class="math inline">\(U\)</span> is an unmeasured common cause of <span class="math inline">\(L_2\)</span> and <span class="math inline">\(Y\)</span> (for example, underlying disease severity; in many settings, patients with more adanced cancer will tend to have both lower neutrophil counts and also worse prognosis for tumor outcomes).</p>
 <p>For purposes of this example, we will focus on how to estimate the causal effect of <span class="math inline">\(AUC\)</span> on reponse (the “exposure-response” in the usual pharmacometric sense). Depending on the context, it might be sufficient to ignore <span class="math inline">\(AUC\)</span> entirely and directly estimate the “dose-response” relationship instead. However, as summarized by <span class="citation" data-cites="Braniff2026-causalER">Braniff (<a href="../references.html#ref-Braniff2026-causalER" role="doc-biblioref">2026</a>)</span>,</p>
 <blockquote class="blockquote">
 <p>While dose is a natural intervention variable, dose–response inference is specific to the formulation, regimen, and delivery mechanism studied and does not generalize readily across many design dimensions relevant to development. A key contribution of ER analysis is the decomposition of the dose-exposure-response relation into two separable questions: is the dose achieving adequate exposure, and is that exposure sufficient to drive response? This decomposition enables modular optimization so that formulation, regimen, and delivery can be modified while maintaining clear exposure targets, guiding development across changing phases and populations.</p>
@@ -683,7 +697,7 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 </div>
 </div>
 </div>
-<p>In this simplified representation, <span class="math inline">\(L_2\)</span> does not appear to be a time-varying covariate. Of course, we could easily add baseline neutrophiles as <span class="math inline">\(L_1\)</span>, but that would just a cosmetic change. The essential feature of the DAG that introduces time-varying confounding is the fact that <span class="math inline">\(L_2\)</span>, being downstream of <span class="math inline">\(A_1\)</span> and upstream of <span class="math inline">\(A_2\)</span>, plays two roles:</p>
+<p>In this simplified representation, <span class="math inline">\(L_2\)</span> does not appear to be a time-varying covariate. Of course, we could easily add baseline neutrophils as <span class="math inline">\(L_1\)</span>, but that would just be a cosmetic change. The essential feature of the DAG that introduces time-varying confounding is the fact that <span class="math inline">\(L_2\)</span>, being downstream of <span class="math inline">\(A_1\)</span> and upstream of <span class="math inline">\(A_2\)</span>, plays two roles:</p>
 <ul>
 <li>It is a <strong>confounder</strong> of <span class="math inline">\(A_2\)</span>. Low neutrophils prompt a change in the period-2 dose (<span class="math inline">\(L_2 \rightarrow D_2\)</span>), which in turn changes period-2 exposure (<span class="math inline">\(D_2 \rightarrow A_2\)</span>). The backdoor path <span class="math inline">\(A_2 \leftarrow D_2 \leftarrow L_2 \leftarrow U \rightarrow Y\)</span> (red) is open unless we condition on <span class="math inline">\(L_2\)</span>.</li>
 <li>It is a <strong>collider</strong> on the path <span class="math inline">\(A_1 \rightarrow L_2 \leftarrow U \rightarrow Y\)</span>. This path is closed as long as we do <em>not</em> condition on <span class="math inline">\(L_2\)</span> or on its descendant <span class="math inline">\(D_2\)</span>.</li>
@@ -706,12 +720,12 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <h4 data-number="4.2.1.1" class="anchored" data-anchor-id="step-1-distribution-of-l_2-given-a_1"><span class="header-section-number">4.2.1.1</span> Step 1: Distribution of <span class="math inline">\(L_2\)</span> given <span class="math inline">\(A_1\)</span></h4>
 <p>Estimate <span class="math inline">\(\Pr(L_2 = l \mid A_1 = a_1)\)</span> by the proportion of subjects in each level of <code>LOWNEUT</code> within each level of <code>AUC1</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>p_L <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(AUC1, LOWNEUT) <span class="sc">|&gt;</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1) <span class="sc">|&gt;</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">P_L =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>p_L</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>p_L <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(AUC1, LOWNEUT) <span class="sc">|&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1) <span class="sc">|&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">P_L =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n)) <span class="sc">|&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>p_L</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   AUC1  LOWNEUT     n   P_L
@@ -728,10 +742,10 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <h4 data-number="4.2.1.2" class="anchored" data-anchor-id="step-2-mean-response-given-exposure-history-and-l_2"><span class="header-section-number">4.2.1.2</span> Step 2: Mean response given exposure history and <span class="math inline">\(L_2\)</span></h4>
 <p>Estimate <span class="math inline">\(E[Y \mid A_1 = a_1, L_2 = l, A_2 = a_2]\)</span> by the observed response rate in each combination of <code>AUC1</code>, <code>LOWNEUT</code> and <code>AUC2</code>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>m_Y <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, LOWNEUT, AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">n_resp =</span> <span class="fu">sum</span>(RESP), <span class="at">E_Y =</span> <span class="fu">mean</span>(RESP), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>m_Y</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>m_Y <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, LOWNEUT, AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">n_resp =</span> <span class="fu">sum</span>(RESP), <span class="at">E_Y =</span> <span class="fu">mean</span>(RESP), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>m_Y</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 6
   AUC1  LOWNEUT AUC2      n n_resp   E_Y
@@ -751,11 +765,11 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <h4 data-number="4.2.1.3" class="anchored" data-anchor-id="step-3-combine-for-one-strategy"><span class="header-section-number">4.2.1.3</span> Step 3: Combine for one strategy</h4>
 <p>For the “always high” strategy, keep the rows of <code>m_Y</code> with <code>AUC1 == "high"</code> and <code>AUC2 == "high"</code>. Then attach the matching weights from Step 1 and form the weighted sum:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>g_high <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>, AUC2 <span class="sc">==</span> <span class="st">"high"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">CONTRIB =</span> E_Y <span class="sc">*</span> P_L)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>g_high</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>g_high <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>, AUC2 <span class="sc">==</span> <span class="st">"high"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">CONTRIB =</span> E_Y <span class="sc">*</span> P_L)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>g_high</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 8
   AUC1  LOWNEUT AUC2      n n_resp   E_Y   P_L CONTRIB
@@ -763,7 +777,7 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 1 high        0 high   2400   2016  0.84  0.25    0.21
 2 high        1 high   2400   1248  0.52  0.75    0.39</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(g_high<span class="sc">$</span>CONTRIB)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(g_high<span class="sc">$</span>CONTRIB)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.6</code></pre>
 </div>
@@ -774,11 +788,11 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 = 0.6 \]</span></p>
 <p>Repeat for the “always low” strategy:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>g_low <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> <span class="st">"low"</span>, AUC2 <span class="sc">==</span> <span class="st">"low"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">CONTRIB =</span> E_Y <span class="sc">*</span> P_L)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>g_low</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>g_low <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> <span class="st">"low"</span>, AUC2 <span class="sc">==</span> <span class="st">"low"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">CONTRIB =</span> E_Y <span class="sc">*</span> P_L)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a>g_low</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 8
   AUC1  LOWNEUT AUC2      n n_resp   E_Y   P_L CONTRIB
@@ -786,7 +800,7 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 1 low         0 low    3200   2432  0.76   0.5    0.38
 2 low         1 low    6400   2816  0.44   0.5    0.22</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(g_low<span class="sc">$</span>CONTRIB)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(g_low<span class="sc">$</span>CONTRIB)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>[1] 0.6</code></pre>
 </div>
@@ -798,13 +812,13 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 </section>
 <section id="all-four-strategies-at-once" class="level4" data-number="4.2.1.4">
 <h4 data-number="4.2.1.4" class="anchored" data-anchor-id="all-four-strategies-at-once"><span class="header-section-number">4.2.1.4</span> All four strategies at once</h4>
-<p>The same calculation for every strategy is one join followed by a grouped sum:</p>
+<p>The same calculation for every strategy can be achieved by joining the conditional response rates with the conditional rates of neutropenia and taking the appropriate weighted sum:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>g_all <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">E_Y_strategy =</span> <span class="fu">sum</span>(E_Y <span class="sc">*</span> P_L), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>g_all</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>g_all <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, LOWNEUT, P_L), <span class="at">by =</span> <span class="fu">c</span>(<span class="st">"AUC1"</span>, <span class="st">"LOWNEUT"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">E_Y_strategy =</span> <span class="fu">sum</span>(E_Y <span class="sc">*</span> P_L), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>g_all</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 3
   AUC1  AUC2  E_Y_strategy
@@ -822,11 +836,11 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <p>Compare this with two common analyses that do not use the g-formula.</p>
 <p><strong>Crude comparison.</strong> Compare response rates among subjects whose observed exposures happened to match each strategy:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>crude <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">E_Y =</span> <span class="fu">mean</span>(RESP), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>crude</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>crude <span class="ot">&lt;-</span> subj_dat <span class="sc">|&gt;</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(AUC1, AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">n</span>(), <span class="at">E_Y =</span> <span class="fu">mean</span>(RESP), <span class="at">.groups =</span> <span class="st">"drop"</span>)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>crude</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   AUC1  AUC2      n   E_Y
@@ -838,11 +852,11 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <p>The crude difference is 0.133. It is biased because <span class="math inline">\(L_2\)</span> confounds the period-2 exposure: subjects with low neutrophils are more likely to receive low exposure in period 2, and they also respond less often.</p>
 <p><strong>Stratifying on <span class="math inline">\(L_2\)</span>.</strong> Within each level of <code>LOWNEUT</code>, compare response between “always high” and “always low” subjects:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>strat <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> AUC2) <span class="sc">|&gt;</span></span>
-<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(LOWNEUT, AUC1, AUC2, E_Y) <span class="sc">|&gt;</span></span>
-<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(LOWNEUT, AUC1, AUC2)</span>
-<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>strat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>strat <span class="ot">&lt;-</span> m_Y <span class="sc">|&gt;</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(AUC1 <span class="sc">==</span> AUC2) <span class="sc">|&gt;</span></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(LOWNEUT, AUC1, AUC2, E_Y) <span class="sc">|&gt;</span></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(LOWNEUT, AUC1, AUC2)</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>strat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 4 × 4
   LOWNEUT AUC1  AUC2    E_Y
@@ -853,7 +867,12 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 4       1 low   low    0.44</code></pre>
 </div>
 </div>
-<p>Within each stratum, “always high” looks better by 0.08, even though, by construction, exposure has no effect. Stratifying removes confounding of <span class="math inline">\(A_2\)</span>, but <span class="math inline">\(L_2\)</span> is a collider on <span class="math inline">\(A_1 \rightarrow L_2 \leftarrow U \rightarrow Y\)</span>. Conditioning on it opens that path and creates a non-causal association between <span class="math inline">\(A_1\)</span> and <span class="math inline">\(Y\)</span>. High period-1 exposure itself pushes toward low neutrophils, so among subjects with the same neutrophil status, high-exposure subjects tend to have more favorable values of <span class="math inline">\(U\)</span>, and therefore respond more often, explaining the above bias (+0.08 in “always high”).</p>
+<p>Within each stratum, “always high” looks better by 0.08, even though, by construction, exposure has no effect.</p>
+<ul>
+<li>Stated abstractly, stratifying removes confounding of <span class="math inline">\(A_2\)</span>, but <span class="math inline">\(L_2\)</span> is a collider on <span class="math inline">\(A_1 \rightarrow L_2 \leftarrow U \rightarrow Y\)</span>. Conditioning on it opens that path and creates a non-causal association between <span class="math inline">\(A_1\)</span> and <span class="math inline">\(Y\)</span>.</li>
+<li>Stated more specifically in the context of this application, and supposing that <span class="math inline">\(U\)</span> represents severity of disease: selecting for low neutrophil patients amounts to selecting for high exposure during period one, and also enriches the low exposure “arm” in period two with patients who have more adanced (and harder to treat) disease.<br>
+This induces a bias in the association between period 1 treatment and outcome (+0.08 in “always high”).</li>
+</ul>
 <p>The g-formula avoids both problems. It conditions on <span class="math inline">\(L_2\)</span> when estimating the response means (Step 2), which handles confounding of <span class="math inline">\(A_2\)</span>. It then averages over <span class="math inline">\(L_2\)</span> using its distribution under <span class="math inline">\(a_1\)</span> (Step 1) rather than holding <span class="math inline">\(L_2\)</span> fixed. As a result, the collider path stays closed for <span class="math inline">\(A_1\)</span>.</p>
 </section>
 </section>
@@ -866,7 +885,7 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 <li>simulates a large cohort forward in time under each intervention, drawing each covariate from its fitted model with exposure set by the intervention, and</li>
 <li>averages the predicted outcome in the simulated cohort.</li>
 </ol>
-<p>Step 2 replaces the exact sum over <span class="math inline">\(l\)</span> in the g-formula with a Monte Carlo average, so the package estimate differs from the exact value by a small simulation error.</p>
+<p>Step 2 replaces the exact sum over <span class="math inline">\(l\)</span> in the plug-in g-formula with a model-based Monte Carlo average, so the package estimate differs from our plug-in estimates by a small simulation error.</p>
 <section id="long-format-data" class="level4" data-number="4.2.2.1">
 <h4 data-number="4.2.2.1" class="anchored" data-anchor-id="long-format-data"><span class="header-section-number">4.2.2.1</span> Long-format data</h4>
 <p><code>gformula()</code> expects one row per subject per time point. We use two time points:</p>
@@ -876,8 +895,8 @@ Figure&nbsp;4.3: Assumed causal structure for the two-period example, adapted fr
 </ul>
 <p>Exposure is coded as a 0/1 indicator <code>HIGHAUC</code> so that it can be modeled with logistic regression. There is no baseline covariate, so <code>LOWNEUT</code> is set to 0 at <code>TIME = 0</code>. This placeholder is never used in a model, because <code>gformula()</code> fits covariate models only to rows with <code>TIME &gt; 0</code> and takes the <code>TIME = 0</code> values from the observed data. The end-of-follow-up outcome <code>RESP</code> is recorded only at the last time point.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gfoRmula)</span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(gfoRmula)</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(data.table)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>
 Attaching package: 'data.table'</code></pre>
@@ -892,17 +911,17 @@ Attaching package: 'data.table'</code></pre>
 
     between, first, last</code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>long_dat <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>  subj_dat <span class="sc">|&gt;</span></span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(ID, <span class="at">TIME =</span> <span class="dv">0</span>, <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>),</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">LOWNEUT =</span> <span class="dv">0</span>L, <span class="at">RESP =</span> <span class="cn">NA_integer_</span>),</span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  subj_dat <span class="sc">|&gt;</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(ID, <span class="at">TIME =</span> <span class="dv">1</span>, <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC2 <span class="sc">==</span> <span class="st">"high"</span>),</span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>              LOWNEUT, RESP)</span>
-<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(ID, TIME)</span>
-<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(long_dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>long_dat <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>  subj_dat <span class="sc">|&gt;</span></span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(ID, <span class="at">TIME =</span> <span class="dv">0</span>, <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>),</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">LOWNEUT =</span> <span class="dv">0</span>L, <span class="at">RESP =</span> <span class="cn">NA_integer_</span>),</span>
+<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  subj_dat <span class="sc">|&gt;</span></span>
+<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">transmute</span>(ID, <span class="at">TIME =</span> <span class="dv">1</span>, <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC2 <span class="sc">==</span> <span class="st">"high"</span>),</span>
+<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>              LOWNEUT, RESP)</span>
+<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(ID, TIME)</span>
+<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(long_dat)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 6 × 5
      ID  TIME HIGHAUC LOWNEUT  RESP
@@ -964,34 +983,34 @@ Table&nbsp;4.3: Saturated models used in the <code>gfoRmula</code> analysis.
 </div>
 </figure>
 </div>
-<p>The model for <span class="math inline">\(A_2\)</span> is not part of the g-formula for a static strategy, since the intervention overrides <span class="math inline">\(A_2\)</span>. <code>gformula()</code> still requires it because it also simulates the <em>natural course</em> (no intervention), which serves as a check on the models.</p>
+<p>The model for <span class="math inline">\(A_2\)</span> is not part of the g-formula for a static strategy, since the intervention overrides <span class="math inline">\(A_2\)</span>. <code>gformula()</code> still requires it because it also simulates the <em>natural course</em> (no intervention to prevent dose adjustments that have naturally occured in the observed data), which serves as a check on the models.</p>
 <p>We compare two static strategies, “always high” (<code>HIGHAUC = 1</code> at both times) and “always low” (<code>HIGHAUC = 0</code> at both times), with “always low” as the reference. To keep the Monte Carlo error small, we simulate <span class="math inline">\(10^6\)</span> subjects rather than the default (the size of the observed data).</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>gf_fit <span class="ot">&lt;-</span> <span class="fu">gformula</span>(</span>
-<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">obs_data =</span> <span class="fu">as.data.table</span>(long_dat),</span>
-<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"ID"</span>,</span>
-<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_name =</span> <span class="st">"TIME"</span>,</span>
-<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_points =</span> <span class="dv">2</span>,</span>
-<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">covnames =</span> <span class="fu">c</span>(<span class="st">"LOWNEUT"</span>, <span class="st">"HIGHAUC"</span>),</span>
-<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">covtypes =</span> <span class="fu">c</span>(<span class="st">"binary"</span>, <span class="st">"binary"</span>),</span>
-<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">covparams =</span> <span class="fu">list</span>(<span class="at">covmodels =</span> <span class="fu">c</span>(</span>
-<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>    LOWNEUT <span class="sc">~</span> lag1_HIGHAUC,</span>
-<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>    HIGHAUC <span class="sc">~</span> lag1_HIGHAUC <span class="sc">*</span> LOWNEUT</span>
-<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a>  )),</span>
-<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">histories =</span> <span class="fu">c</span>(lagged),</span>
-<span id="cb33-13"><a href="#cb33-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">histvars =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"HIGHAUC"</span>)),</span>
-<span id="cb33-14"><a href="#cb33-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_name =</span> <span class="st">"RESP"</span>,</span>
-<span id="cb33-15"><a href="#cb33-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_type =</span> <span class="st">"binary_eof"</span>,</span>
-<span id="cb33-16"><a href="#cb33-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymodel =</span> RESP <span class="sc">~</span> lag1_HIGHAUC <span class="sc">*</span> LOWNEUT <span class="sc">*</span> HIGHAUC,</span>
-<span id="cb33-17"><a href="#cb33-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">intervention1.HIGHAUC =</span> <span class="fu">list</span>(static, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">2</span>)),</span>
-<span id="cb33-18"><a href="#cb33-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">intervention2.HIGHAUC =</span> <span class="fu">list</span>(static, <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">2</span>)),</span>
-<span id="cb33-19"><a href="#cb33-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">int_descript =</span> <span class="fu">c</span>(<span class="st">"Always high"</span>, <span class="st">"Always low"</span>),</span>
-<span id="cb33-20"><a href="#cb33-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref_int =</span> <span class="dv">2</span>,</span>
-<span id="cb33-21"><a href="#cb33-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsimul =</span> <span class="fl">1e6</span>,</span>
-<span id="cb33-22"><a href="#cb33-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">2026</span>,</span>
-<span id="cb33-23"><a href="#cb33-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">model_fits =</span> <span class="cn">TRUE</span></span>
-<span id="cb33-24"><a href="#cb33-24" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb33-25"><a href="#cb33-25" aria-hidden="true" tabindex="-1"></a>gf_fit</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>gf_fit <span class="ot">&lt;-</span> <span class="fu">gformula</span>(</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">obs_data =</span> <span class="fu">as.data.table</span>(long_dat),</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="st">"ID"</span>,</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_name =</span> <span class="st">"TIME"</span>,</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_points =</span> <span class="dv">2</span>,</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">covnames =</span> <span class="fu">c</span>(<span class="st">"LOWNEUT"</span>, <span class="st">"HIGHAUC"</span>),</span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">covtypes =</span> <span class="fu">c</span>(<span class="st">"binary"</span>, <span class="st">"binary"</span>),</span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">covparams =</span> <span class="fu">list</span>(<span class="at">covmodels =</span> <span class="fu">c</span>(</span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>    LOWNEUT <span class="sc">~</span> lag1_HIGHAUC,</span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>    HIGHAUC <span class="sc">~</span> lag1_HIGHAUC <span class="sc">*</span> LOWNEUT</span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  )),</span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">histories =</span> <span class="fu">c</span>(lagged),</span>
+<span id="cb34-13"><a href="#cb34-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">histvars =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"HIGHAUC"</span>)),</span>
+<span id="cb34-14"><a href="#cb34-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_name =</span> <span class="st">"RESP"</span>,</span>
+<span id="cb34-15"><a href="#cb34-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_type =</span> <span class="st">"binary_eof"</span>,</span>
+<span id="cb34-16"><a href="#cb34-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymodel =</span> RESP <span class="sc">~</span> lag1_HIGHAUC <span class="sc">*</span> LOWNEUT <span class="sc">*</span> HIGHAUC,</span>
+<span id="cb34-17"><a href="#cb34-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">intervention1.HIGHAUC =</span> <span class="fu">list</span>(static, <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">2</span>)),</span>
+<span id="cb34-18"><a href="#cb34-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">intervention2.HIGHAUC =</span> <span class="fu">list</span>(static, <span class="fu">rep</span>(<span class="dv">0</span>, <span class="dv">2</span>)),</span>
+<span id="cb34-19"><a href="#cb34-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">int_descript =</span> <span class="fu">c</span>(<span class="st">"Always high"</span>, <span class="st">"Always low"</span>),</span>
+<span id="cb34-20"><a href="#cb34-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">ref_int =</span> <span class="dv">2</span>,</span>
+<span id="cb34-21"><a href="#cb34-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsimul =</span> <span class="fl">1e6</span>,</span>
+<span id="cb34-22"><a href="#cb34-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed =</span> <span class="dv">2026</span>,</span>
+<span id="cb34-23"><a href="#cb34-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">model_fits =</span> <span class="cn">TRUE</span></span>
+<span id="cb34-24"><a href="#cb34-24" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb34-25"><a href="#cb34-25" aria-hidden="true" tabindex="-1"></a>gf_fit</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>PREDICTED RISK UNDER MULTIPLE INTERVENTIONS
 
@@ -1024,14 +1043,14 @@ Reference intervention = 2
 <h4 data-number="4.2.2.3" class="anchored" data-anchor-id="connecting-the-fitted-models-to-the-hand-calculation"><span class="header-section-number">4.2.2.3</span> Connecting the fitted models to the hand calculation</h4>
 <p>Because the models are saturated, their fitted probabilities are exactly the cell proportions from Steps 1 and 2. For <span class="math inline">\(L_2\)</span>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">lag1_HIGHAUC =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">AUC1 =</span> <span class="fu">if_else</span>(lag1_HIGHAUC <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"high"</span>, <span class="st">"low"</span>),</span>
-<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_LOWNEUT_model =</span> <span class="fu">predict</span>(gf_fit<span class="sc">$</span>fits<span class="sc">$</span>LOWNEUT, <span class="at">newdata =</span> <span class="fu">pick</span>(lag1_HIGHAUC),</span>
-<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>                              <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">filter</span>(LOWNEUT <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, <span class="at">P_LOWNEUT_hand =</span> P_L),</span>
-<span id="cb35-8"><a href="#cb35-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"AUC1"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">lag1_HIGHAUC =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">0</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">AUC1 =</span> <span class="fu">if_else</span>(lag1_HIGHAUC <span class="sc">==</span> <span class="dv">1</span>, <span class="st">"high"</span>, <span class="st">"low"</span>),</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">P_LOWNEUT_model =</span> <span class="fu">predict</span>(gf_fit<span class="sc">$</span>fits<span class="sc">$</span>LOWNEUT, <span class="at">newdata =</span> <span class="fu">pick</span>(lag1_HIGHAUC),</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>                              <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">left_join</span>(p_L <span class="sc">|&gt;</span> <span class="fu">filter</span>(LOWNEUT <span class="sc">==</span> <span class="dv">1</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(AUC1, <span class="at">P_LOWNEUT_hand =</span> P_L),</span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>            <span class="at">by =</span> <span class="st">"AUC1"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 4
   lag1_HIGHAUC AUC1  P_LOWNEUT_model P_LOWNEUT_hand
@@ -1042,15 +1061,15 @@ Reference intervention = 2
 </div>
 <p>And for <span class="math inline">\(Y\)</span>:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>m_Y <span class="sc">|&gt;</span></span>
-<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">lag1_HIGHAUC =</span> <span class="fu">as.integer</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>),</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC2 <span class="sc">==</span> <span class="st">"high"</span>),</span>
-<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">E_Y_model =</span> <span class="fu">predict</span>(gf_fit<span class="sc">$</span>fits<span class="sc">$</span>RESP,</span>
-<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a>                        <span class="at">newdata =</span> <span class="fu">pick</span>(lag1_HIGHAUC, LOWNEUT, HIGHAUC),</span>
-<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>                        <span class="at">type =</span> <span class="st">"response"</span>)</span>
-<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
-<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(AUC1, LOWNEUT, AUC2, <span class="at">E_Y_hand =</span> E_Y, E_Y_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>m_Y <span class="sc">|&gt;</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">lag1_HIGHAUC =</span> <span class="fu">as.integer</span>(AUC1 <span class="sc">==</span> <span class="st">"high"</span>),</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">HIGHAUC =</span> <span class="fu">as.integer</span>(AUC2 <span class="sc">==</span> <span class="st">"high"</span>),</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">E_Y_model =</span> <span class="fu">predict</span>(gf_fit<span class="sc">$</span>fits<span class="sc">$</span>RESP,</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>                        <span class="at">newdata =</span> <span class="fu">pick</span>(lag1_HIGHAUC, LOWNEUT, HIGHAUC),</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>                        <span class="at">type =</span> <span class="st">"response"</span>)</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(AUC1, LOWNEUT, AUC2, <span class="at">E_Y_hand =</span> E_Y, E_Y_model)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 8 × 5
   AUC1  LOWNEUT AUC2  E_Y_hand E_Y_model
@@ -1069,12 +1088,12 @@ Reference intervention = 2
 <section id="comparing-the-results" class="level4" data-number="4.2.2.4">
 <h4 data-number="4.2.2.4" class="anchored" data-anchor-id="comparing-the-results"><span class="header-section-number">4.2.2.4</span> Comparing the results</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>gf_res <span class="ot">&lt;-</span> gf_fit<span class="sc">$</span>result</span>
-<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
-<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Strategy =</span> <span class="fu">c</span>(<span class="st">"Always high"</span>, <span class="st">"Always low"</span>),</span>
-<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">By hand (exact)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">sum</span>(g_high<span class="sc">$</span>CONTRIB), <span class="fu">sum</span>(g_low<span class="sc">$</span>CONTRIB)),</span>
-<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">gfoRmula (Monte Carlo)</span><span class="st">`</span> <span class="ot">=</span> gf_res[[<span class="st">"g-form mean"</span>]][gf_res[[<span class="st">"Interv."</span>]] <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>gf_res <span class="ot">&lt;-</span> gf_fit<span class="sc">$</span>result</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Strategy =</span> <span class="fu">c</span>(<span class="st">"Always high"</span>, <span class="st">"Always low"</span>),</span>
+<span id="cb40-4"><a href="#cb40-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">By hand (exact)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(<span class="fu">sum</span>(g_high<span class="sc">$</span>CONTRIB), <span class="fu">sum</span>(g_low<span class="sc">$</span>CONTRIB)),</span>
+<span id="cb40-5"><a href="#cb40-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">`</span><span class="at">gfoRmula (Monte Carlo)</span><span class="st">`</span> <span class="ot">=</span> gf_res[[<span class="st">"g-form mean"</span>]][gf_res[[<span class="st">"Interv."</span>]] <span class="sc">%in%</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
+<span id="cb40-6"><a href="#cb40-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 3
   Strategy    `By hand (exact)` `gfoRmula (Monte Carlo)`
@@ -1084,7 +1103,7 @@ Reference intervention = 2
 </div>
 </div>
 <p>The two approaches agree up to Monte Carlo error. Both recover the true null effect, and the estimated difference between “always high” and “always low” is 0.0003. Setting <code>nsamples</code> to a positive number adds bootstrap confidence intervals.</p>
-<p>The advantage of parametric g-formula is that it does not rely on cells. With continuous covariates, many time points or many covariates, cells become sparse or empty<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>, and the hand calculation is no longer feasible. Unsaturated parametric models then smooth over the sparse cells. The price is that the estimate is valid only if those models are correctly specified, in addition to the identifying assumptions.</p>
+<p>The advantage of parametric g-formula is that it does not rely on cells. With continuous covariates, many time points or many covariates, cells become sparse or empty<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a>, and the hand calculation is no longer feasible. Unsaturated parametric models leverage functional relationships to provide a basis for prediction over sparse cells and/or the continuous predictors. The price for this ability to predict over sparsely studied conditions is that the estimate is valid only if the parametric forms in those statistical models are correctly specified. The validity also depends on the identifying causal assumptions, and these assumptions are required both for the “plug-in” and parametric flavors of g-formula.</p>
 </section>
 </section>
 <section id="example-2-dose-mediated-confounding-in-exposureresponse" class="level3" data-number="4.2.3">
@@ -1129,72 +1148,72 @@ Figure&nbsp;4.4: DAG for the dose-mediated confounding example, unrolled over th
 <p>So an analysis that ignores <span class="math inline">\(B_t\)</span> is confounded, and an analysis that conditions on <span class="math inline">\(B_t\)</span> blocks part of the effect we want to estimate.</p>
 <p>The parameter values below are those of the paper’s dose-mediated scenario. Clearance does not depend on the biomarker in this scenario, so the biomarker affects exposure only through dose interruptions.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>param <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dose randomization</span></span>
-<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">a.frac =</span> <span class="fl">0.5</span>, <span class="at">a.low =</span> <span class="dv">10</span>, <span class="at">a.high =</span> <span class="dv">20</span>,</span>
-<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Biomarker dynamics</span></span>
-<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">b0.lmu =</span> <span class="dv">0</span>, <span class="at">b0.lsd =</span> <span class="fl">0.25</span>, <span class="at">IE50 =</span> <span class="fl">1.5</span>, <span class="at">kB =</span> <span class="fl">0.25</span>, <span class="at">b.sd =</span> <span class="fl">0.25</span>,</span>
-<span id="cb41-6"><a href="#cb41-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dose interruption</span></span>
-<span id="cb41-7"><a href="#cb41-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">gamma.0 =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">gamma.B =</span> <span class="dv">4</span>,</span>
-<span id="cb41-8"><a href="#cb41-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># PK: 1-compartment IV bolus, half-life of 1 interval, median CL of 10</span></span>
-<span id="cb41-9"><a href="#cb41-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">cl0.lmu =</span> <span class="fu">log</span>(<span class="dv">10</span>), <span class="at">cl0.lsd =</span> <span class="fl">0.2</span>, <span class="at">v0.lmu =</span> <span class="fu">log</span>(<span class="dv">10</span> <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>)), <span class="at">v0.lsd =</span> <span class="fl">0.1</span>,</span>
-<span id="cb41-10"><a href="#cb41-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Event hazard</span></span>
-<span id="cb41-11"><a href="#cb41-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha.0 =</span> <span class="sc">-</span><span class="fl">3.5</span>, <span class="at">alpha.B =</span> <span class="dv">3</span>, <span class="at">alpha.E =</span> <span class="fl">0.25</span></span>
-<span id="cb41-12"><a href="#cb41-12" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb41-13"><a href="#cb41-13" aria-hidden="true" tabindex="-1"></a>Nints  <span class="ot">&lt;-</span> <span class="dv">10</span></span>
-<span id="cb41-14"><a href="#cb41-14" aria-hidden="true" tabindex="-1"></a>B0.med <span class="ot">&lt;-</span> <span class="fu">exp</span>(param[[<span class="st">"b0.lmu"</span>]])</span>
-<span id="cb41-15"><a href="#cb41-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Reference exposure: population-average steady-state exposure, dose / CL</span></span>
-<span id="cb41-16"><a href="#cb41-16" aria-hidden="true" tabindex="-1"></a>E.ref  <span class="ot">&lt;-</span> (param[[<span class="st">"a.frac"</span>]] <span class="sc">*</span> param[[<span class="st">"a.low"</span>]] <span class="sc">+</span></span>
-<span id="cb41-17"><a href="#cb41-17" aria-hidden="true" tabindex="-1"></a>           (<span class="dv">1</span> <span class="sc">-</span> param[[<span class="st">"a.frac"</span>]]) <span class="sc">*</span> param[[<span class="st">"a.high"</span>]]) <span class="sc">/</span> <span class="fu">exp</span>(param[[<span class="st">"cl0.lmu"</span>]])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>param <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
+<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dose randomization</span></span>
+<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">a.frac =</span> <span class="fl">0.5</span>, <span class="at">a.low =</span> <span class="dv">10</span>, <span class="at">a.high =</span> <span class="dv">20</span>,</span>
+<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Biomarker dynamics</span></span>
+<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">b0.lmu =</span> <span class="dv">0</span>, <span class="at">b0.lsd =</span> <span class="fl">0.25</span>, <span class="at">IE50 =</span> <span class="fl">1.5</span>, <span class="at">kB =</span> <span class="fl">0.25</span>, <span class="at">b.sd =</span> <span class="fl">0.25</span>,</span>
+<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dose interruption</span></span>
+<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">gamma.0 =</span> <span class="sc">-</span><span class="dv">3</span>, <span class="at">gamma.B =</span> <span class="dv">4</span>,</span>
+<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># PK: 1-compartment IV bolus, half-life of 1 interval, median CL of 10</span></span>
+<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">cl0.lmu =</span> <span class="fu">log</span>(<span class="dv">10</span>), <span class="at">cl0.lsd =</span> <span class="fl">0.2</span>, <span class="at">v0.lmu =</span> <span class="fu">log</span>(<span class="dv">10</span> <span class="sc">/</span> <span class="fu">log</span>(<span class="dv">2</span>)), <span class="at">v0.lsd =</span> <span class="fl">0.1</span>,</span>
+<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Event hazard</span></span>
+<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">alpha.0 =</span> <span class="sc">-</span><span class="fl">3.5</span>, <span class="at">alpha.B =</span> <span class="dv">3</span>, <span class="at">alpha.E =</span> <span class="fl">0.25</span></span>
+<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>Nints  <span class="ot">&lt;-</span> <span class="dv">10</span></span>
+<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>B0.med <span class="ot">&lt;-</span> <span class="fu">exp</span>(param[[<span class="st">"b0.lmu"</span>]])</span>
+<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Reference exposure: population-average steady-state exposure, dose / CL</span></span>
+<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>E.ref  <span class="ot">&lt;-</span> (param[[<span class="st">"a.frac"</span>]] <span class="sc">*</span> param[[<span class="st">"a.low"</span>]] <span class="sc">+</span></span>
+<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>           (<span class="dv">1</span> <span class="sc">-</span> param[[<span class="st">"a.frac"</span>]]) <span class="sc">*</span> param[[<span class="st">"a.high"</span>]]) <span class="sc">/</span> <span class="fu">exp</span>(param[[<span class="st">"cl0.lmu"</span>]])</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The simulation is written as two functions. <code>make_subjects()</code> draws each subject’s dose and individual parameters. <code>simulate_dgp()</code> steps the subjects through the intervals. When <code>E.fix</code> is <code>NA</code> it simulates the <em>natural course</em>, the trial as it actually happens. When <code>E.fix</code> is a number, it simulates the counterfactual world in which every subject’s exposure is held at that value in every interval.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>make_subjects <span class="ot">&lt;-</span> <span class="cf">function</span>(N, param) {</span>
-<span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>  n.low <span class="ot">&lt;-</span> <span class="fu">round</span>(N <span class="sc">*</span> param[[<span class="st">"a.frac"</span>]])</span>
-<span id="cb42-3"><a href="#cb42-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
-<span id="cb42-4"><a href="#cb42-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">ID =</span> <span class="fu">seq_len</span>(N),</span>
-<span id="cb42-5"><a href="#cb42-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">A  =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="fu">rep</span>(param[[<span class="st">"a.low"</span>]], n.low),</span>
-<span id="cb42-6"><a href="#cb42-6" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">rep</span>(param[[<span class="st">"a.high"</span>]], N <span class="sc">-</span> n.low))),</span>
-<span id="cb42-7"><a href="#cb42-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">B0 =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"b0.lmu"</span>]], param[[<span class="st">"b0.lsd"</span>]]),</span>
-<span id="cb42-8"><a href="#cb42-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">CL =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"cl0.lmu"</span>]], param[[<span class="st">"cl0.lsd"</span>]]),</span>
-<span id="cb42-9"><a href="#cb42-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">V  =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"v0.lmu"</span>]], param[[<span class="st">"v0.lsd"</span>]])</span>
-<span id="cb42-10"><a href="#cb42-10" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb42-11"><a href="#cb42-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb42-12"><a href="#cb42-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb42-13"><a href="#cb42-13" aria-hidden="true" tabindex="-1"></a>simulate_dgp <span class="ot">&lt;-</span> <span class="cf">function</span>(subj, param, Nints, <span class="at">E.fix =</span> <span class="cn">NA</span>) {</span>
-<span id="cb42-14"><a href="#cb42-14" aria-hidden="true" tabindex="-1"></a>  N     <span class="ot">&lt;-</span> <span class="fu">nrow</span>(subj)</span>
-<span id="cb42-15"><a href="#cb42-15" aria-hidden="true" tabindex="-1"></a>  k     <span class="ot">&lt;-</span> subj<span class="sc">$</span>CL <span class="sc">/</span> subj<span class="sc">$</span>V</span>
-<span id="cb42-16"><a href="#cb42-16" aria-hidden="true" tabindex="-1"></a>  B     <span class="ot">&lt;-</span> subj<span class="sc">$</span>B0</span>
-<span id="cb42-17"><a href="#cb42-17" aria-hidden="true" tabindex="-1"></a>  C.end <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, N)</span>
-<span id="cb42-18"><a href="#cb42-18" aria-hidden="true" tabindex="-1"></a>  E     <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, N)</span>
-<span id="cb42-19"><a href="#cb42-19" aria-hidden="true" tabindex="-1"></a>  out   <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"list"</span>, Nints)</span>
-<span id="cb42-20"><a href="#cb42-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(Nints)) {</span>
-<span id="cb42-21"><a href="#cb42-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="dv">1</span>) {</span>
-<span id="cb42-22"><a href="#cb42-22" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Biomarker moves toward an exposure-dependent setpoint</span></span>
-<span id="cb42-23"><a href="#cb42-23" aria-hidden="true" tabindex="-1"></a>      B.set <span class="ot">&lt;-</span> subj<span class="sc">$</span>B0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> E <span class="sc">/</span> param[[<span class="st">"IE50"</span>]])</span>
-<span id="cb42-24"><a href="#cb42-24" aria-hidden="true" tabindex="-1"></a>      mu.B  <span class="ot">&lt;-</span> B.set <span class="sc">-</span> (B.set <span class="sc">-</span> B) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>param[[<span class="st">"kB"</span>]])</span>
-<span id="cb42-25"><a href="#cb42-25" aria-hidden="true" tabindex="-1"></a>      B     <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fu">rnorm</span>(N, mu.B, param[[<span class="st">"b.sd"</span>]] <span class="sc">*</span> mu.B), <span class="fl">0.001</span>)</span>
-<span id="cb42-26"><a href="#cb42-26" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Low biomarker -&gt; dose interruption</span></span>
-<span id="cb42-27"><a href="#cb42-27" aria-hidden="true" tabindex="-1"></a>      I <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="fu">plogis</span>(param[[<span class="st">"gamma.0"</span>]] <span class="sc">+</span></span>
-<span id="cb42-28"><a href="#cb42-28" aria-hidden="true" tabindex="-1"></a>                                 param[[<span class="st">"gamma.B"</span>]] <span class="sc">*</span> (B0.med <span class="sc">-</span> B)))</span>
-<span id="cb42-29"><a href="#cb42-29" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
-<span id="cb42-30"><a href="#cb42-30" aria-hidden="true" tabindex="-1"></a>      I <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>L, N)</span>
-<span id="cb42-31"><a href="#cb42-31" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb42-32"><a href="#cb42-32" aria-hidden="true" tabindex="-1"></a>    D <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> I) <span class="sc">*</span> subj<span class="sc">$</span>A</span>
-<span id="cb42-33"><a href="#cb42-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1-compartment IV bolus: exposure = average concentration over interval</span></span>
-<span id="cb42-34"><a href="#cb42-34" aria-hidden="true" tabindex="-1"></a>    C.start <span class="ot">&lt;-</span> C.end <span class="sc">+</span> D <span class="sc">/</span> subj<span class="sc">$</span>V</span>
-<span id="cb42-35"><a href="#cb42-35" aria-hidden="true" tabindex="-1"></a>    C.end   <span class="ot">&lt;-</span> C.start <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>k)</span>
-<span id="cb42-36"><a href="#cb42-36" aria-hidden="true" tabindex="-1"></a>    E <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.na</span>(E.fix)) C.start <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>k)) <span class="cf">else</span> <span class="fu">rep</span>(E.fix, N)</span>
-<span id="cb42-37"><a href="#cb42-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Event hazard</span></span>
-<span id="cb42-38"><a href="#cb42-38" aria-hidden="true" tabindex="-1"></a>    Pr <span class="ot">&lt;-</span> <span class="fu">plogis</span>(param[[<span class="st">"alpha.0"</span>]] <span class="sc">+</span></span>
-<span id="cb42-39"><a href="#cb42-39" aria-hidden="true" tabindex="-1"></a>                   param[[<span class="st">"alpha.E"</span>]] <span class="sc">*</span> (E <span class="sc">-</span> E.ref) <span class="sc">+</span></span>
-<span id="cb42-40"><a href="#cb42-40" aria-hidden="true" tabindex="-1"></a>                   param[[<span class="st">"alpha.B"</span>]] <span class="sc">*</span> (B0.med <span class="sc">-</span> B))</span>
-<span id="cb42-41"><a href="#cb42-41" aria-hidden="true" tabindex="-1"></a>    out[[t]] <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">ID =</span> subj<span class="sc">$</span>ID, <span class="at">Ts =</span> t <span class="sc">-</span> <span class="dv">1</span>, <span class="at">A =</span> subj<span class="sc">$</span>A, <span class="at">B0 =</span> subj<span class="sc">$</span>B0,</span>
-<span id="cb42-42"><a href="#cb42-42" aria-hidden="true" tabindex="-1"></a>                       <span class="at">B =</span> B, <span class="at">I =</span> I, <span class="at">D =</span> D, <span class="at">E =</span> E, <span class="at">Pr =</span> Pr,</span>
-<span id="cb42-43"><a href="#cb42-43" aria-hidden="true" tabindex="-1"></a>                       <span class="at">R =</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, Pr))</span>
-<span id="cb42-44"><a href="#cb42-44" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb42-45"><a href="#cb42-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(out) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(ID, Ts)</span>
-<span id="cb42-46"><a href="#cb42-46" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>make_subjects <span class="ot">&lt;-</span> <span class="cf">function</span>(N, param) {</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a>  n.low <span class="ot">&lt;-</span> <span class="fu">round</span>(N <span class="sc">*</span> param[[<span class="st">"a.frac"</span>]])</span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tibble</span>(</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">ID =</span> <span class="fu">seq_len</span>(N),</span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">A  =</span> <span class="fu">sample</span>(<span class="fu">c</span>(<span class="fu">rep</span>(param[[<span class="st">"a.low"</span>]], n.low),</span>
+<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">rep</span>(param[[<span class="st">"a.high"</span>]], N <span class="sc">-</span> n.low))),</span>
+<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">B0 =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"b0.lmu"</span>]], param[[<span class="st">"b0.lsd"</span>]]),</span>
+<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">CL =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"cl0.lmu"</span>]], param[[<span class="st">"cl0.lsd"</span>]]),</span>
+<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">V  =</span> <span class="fu">rlnorm</span>(N, param[[<span class="st">"v0.lmu"</span>]], param[[<span class="st">"v0.lsd"</span>]])</span>
+<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-13"><a href="#cb43-13" aria-hidden="true" tabindex="-1"></a>simulate_dgp <span class="ot">&lt;-</span> <span class="cf">function</span>(subj, param, Nints, <span class="at">E.fix =</span> <span class="cn">NA</span>) {</span>
+<span id="cb43-14"><a href="#cb43-14" aria-hidden="true" tabindex="-1"></a>  N     <span class="ot">&lt;-</span> <span class="fu">nrow</span>(subj)</span>
+<span id="cb43-15"><a href="#cb43-15" aria-hidden="true" tabindex="-1"></a>  k     <span class="ot">&lt;-</span> subj<span class="sc">$</span>CL <span class="sc">/</span> subj<span class="sc">$</span>V</span>
+<span id="cb43-16"><a href="#cb43-16" aria-hidden="true" tabindex="-1"></a>  B     <span class="ot">&lt;-</span> subj<span class="sc">$</span>B0</span>
+<span id="cb43-17"><a href="#cb43-17" aria-hidden="true" tabindex="-1"></a>  C.end <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, N)</span>
+<span id="cb43-18"><a href="#cb43-18" aria-hidden="true" tabindex="-1"></a>  E     <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, N)</span>
+<span id="cb43-19"><a href="#cb43-19" aria-hidden="true" tabindex="-1"></a>  out   <span class="ot">&lt;-</span> <span class="fu">vector</span>(<span class="st">"list"</span>, Nints)</span>
+<span id="cb43-20"><a href="#cb43-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (t <span class="cf">in</span> <span class="fu">seq_len</span>(Nints)) {</span>
+<span id="cb43-21"><a href="#cb43-21" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (t <span class="sc">&gt;</span> <span class="dv">1</span>) {</span>
+<span id="cb43-22"><a href="#cb43-22" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Biomarker moves toward an exposure-dependent setpoint</span></span>
+<span id="cb43-23"><a href="#cb43-23" aria-hidden="true" tabindex="-1"></a>      B.set <span class="ot">&lt;-</span> subj<span class="sc">$</span>B0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> E <span class="sc">/</span> param[[<span class="st">"IE50"</span>]])</span>
+<span id="cb43-24"><a href="#cb43-24" aria-hidden="true" tabindex="-1"></a>      mu.B  <span class="ot">&lt;-</span> B.set <span class="sc">-</span> (B.set <span class="sc">-</span> B) <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>param[[<span class="st">"kB"</span>]])</span>
+<span id="cb43-25"><a href="#cb43-25" aria-hidden="true" tabindex="-1"></a>      B     <span class="ot">&lt;-</span> <span class="fu">pmax</span>(<span class="fu">rnorm</span>(N, mu.B, param[[<span class="st">"b.sd"</span>]] <span class="sc">*</span> mu.B), <span class="fl">0.001</span>)</span>
+<span id="cb43-26"><a href="#cb43-26" aria-hidden="true" tabindex="-1"></a>      <span class="co"># Low biomarker -&gt; dose interruption</span></span>
+<span id="cb43-27"><a href="#cb43-27" aria-hidden="true" tabindex="-1"></a>      I <span class="ot">&lt;-</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, <span class="fu">plogis</span>(param[[<span class="st">"gamma.0"</span>]] <span class="sc">+</span></span>
+<span id="cb43-28"><a href="#cb43-28" aria-hidden="true" tabindex="-1"></a>                                 param[[<span class="st">"gamma.B"</span>]] <span class="sc">*</span> (B0.med <span class="sc">-</span> B)))</span>
+<span id="cb43-29"><a href="#cb43-29" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span> {</span>
+<span id="cb43-30"><a href="#cb43-30" aria-hidden="true" tabindex="-1"></a>      I <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>L, N)</span>
+<span id="cb43-31"><a href="#cb43-31" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb43-32"><a href="#cb43-32" aria-hidden="true" tabindex="-1"></a>    D <span class="ot">&lt;-</span> (<span class="dv">1</span> <span class="sc">-</span> I) <span class="sc">*</span> subj<span class="sc">$</span>A</span>
+<span id="cb43-33"><a href="#cb43-33" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1-compartment IV bolus: exposure = average concentration over interval</span></span>
+<span id="cb43-34"><a href="#cb43-34" aria-hidden="true" tabindex="-1"></a>    C.start <span class="ot">&lt;-</span> C.end <span class="sc">+</span> D <span class="sc">/</span> subj<span class="sc">$</span>V</span>
+<span id="cb43-35"><a href="#cb43-35" aria-hidden="true" tabindex="-1"></a>    C.end   <span class="ot">&lt;-</span> C.start <span class="sc">*</span> <span class="fu">exp</span>(<span class="sc">-</span>k)</span>
+<span id="cb43-36"><a href="#cb43-36" aria-hidden="true" tabindex="-1"></a>    E <span class="ot">&lt;-</span> <span class="cf">if</span> (<span class="fu">is.na</span>(E.fix)) C.start <span class="sc">/</span> k <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span>k)) <span class="cf">else</span> <span class="fu">rep</span>(E.fix, N)</span>
+<span id="cb43-37"><a href="#cb43-37" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Event hazard</span></span>
+<span id="cb43-38"><a href="#cb43-38" aria-hidden="true" tabindex="-1"></a>    Pr <span class="ot">&lt;-</span> <span class="fu">plogis</span>(param[[<span class="st">"alpha.0"</span>]] <span class="sc">+</span></span>
+<span id="cb43-39"><a href="#cb43-39" aria-hidden="true" tabindex="-1"></a>                   param[[<span class="st">"alpha.E"</span>]] <span class="sc">*</span> (E <span class="sc">-</span> E.ref) <span class="sc">+</span></span>
+<span id="cb43-40"><a href="#cb43-40" aria-hidden="true" tabindex="-1"></a>                   param[[<span class="st">"alpha.B"</span>]] <span class="sc">*</span> (B0.med <span class="sc">-</span> B))</span>
+<span id="cb43-41"><a href="#cb43-41" aria-hidden="true" tabindex="-1"></a>    out[[t]] <span class="ot">&lt;-</span> <span class="fu">tibble</span>(<span class="at">ID =</span> subj<span class="sc">$</span>ID, <span class="at">Ts =</span> t <span class="sc">-</span> <span class="dv">1</span>, <span class="at">A =</span> subj<span class="sc">$</span>A, <span class="at">B0 =</span> subj<span class="sc">$</span>B0,</span>
+<span id="cb43-42"><a href="#cb43-42" aria-hidden="true" tabindex="-1"></a>                       <span class="at">B =</span> B, <span class="at">I =</span> I, <span class="at">D =</span> D, <span class="at">E =</span> E, <span class="at">Pr =</span> Pr,</span>
+<span id="cb43-43"><a href="#cb43-43" aria-hidden="true" tabindex="-1"></a>                       <span class="at">R =</span> <span class="fu">rbinom</span>(N, <span class="dv">1</span>, Pr))</span>
+<span id="cb43-44"><a href="#cb43-44" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb43-45"><a href="#cb43-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bind_rows</span>(out) <span class="sc">|&gt;</span> <span class="fu">arrange</span>(ID, Ts)</span>
+<span id="cb43-46"><a href="#cb43-46" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="estimand-and-ground-truth-1" class="level4" data-number="4.2.3.2">
@@ -1202,18 +1221,18 @@ Figure&nbsp;4.4: DAG for the dose-mediated confounding example, unrolled over th
 <p>We have adopted the perspective in which the mathematical estimand is the <em>causal exposure–response curve</em>: the risk of an event by the end of interval 10 if every subject’s exposure were held at <span class="math inline">\(e\)</span> in every interval, <span class="math display">\[ \Pr\left[R(\bar e) = 1\right], \qquad \bar e = (e, e, \ldots, e), \]</span> for <span class="math inline">\(e\)</span> between 0.5 and 2.5. Exposures of 1 and 2 are the typical steady-state exposures under the low and high dose.</p>
 <p>Because we control the data-generating process, we can compute the true curve by simulating a large population under each static intervention. For each subject, the risk by interval 10 is <span class="math inline">\(1 - \prod_t (1 - \Pr(R_t = 1))\)</span>, and the population risk is the average over subjects.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>exposure.levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.5</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
-<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a>ref.subj <span class="ot">&lt;-</span> <span class="fu">make_subjects</span>(<span class="dv">25000</span>, param)</span>
-<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(exposure.levels, <span class="cf">function</span>(e) {</span>
-<span id="cb43-6"><a href="#cb43-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_dgp</span>(ref.subj, param, Nints, <span class="at">E.fix =</span> e) <span class="sc">|&gt;</span></span>
-<span id="cb43-7"><a href="#cb43-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
-<span id="cb43-8"><a href="#cb43-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">-</span> Pr)) <span class="sc">|&gt;</span></span>
-<span id="cb43-9"><a href="#cb43-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="fu">mean</span>(Risk)) <span class="sc">|&gt;</span></span>
-<span id="cb43-10"><a href="#cb43-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">E =</span> e)</span>
-<span id="cb43-11"><a href="#cb43-11" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb43-12"><a href="#cb43-12" aria-hidden="true" tabindex="-1"></a>truth</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>exposure.levels <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">0.5</span>, <span class="fl">2.5</span>, <span class="at">by =</span> <span class="fl">0.5</span>)</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>ref.subj <span class="ot">&lt;-</span> <span class="fu">make_subjects</span>(<span class="dv">25000</span>, param)</span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>truth <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(<span class="fu">lapply</span>(exposure.levels, <span class="cf">function</span>(e) {</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">simulate_dgp</span>(ref.subj, param, Nints, <span class="at">E.fix =</span> e) <span class="sc">|&gt;</span></span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">-</span> Pr)) <span class="sc">|&gt;</span></span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="fu">mean</span>(Risk)) <span class="sc">|&gt;</span></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">E =</span> e)</span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a>}))</span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a>truth</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 2
    Risk     E
@@ -1230,17 +1249,17 @@ Figure&nbsp;4.4: DAG for the dose-mediated confounding example, unrolled over th
 <h4 data-number="4.2.3.3" class="anchored" data-anchor-id="the-observed-trial"><span class="header-section-number">4.2.3.3</span> The observed trial</h4>
 <p>The observed data come from a single trial of 1,000 subjects under the natural course, with each subject’s follow-up ending at their first event.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a>trial.subj <span class="ot">&lt;-</span> <span class="fu">make_subjects</span>(<span class="dv">1000</span>, param)</span>
-<span id="cb45-3"><a href="#cb45-3" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">simulate_dgp</span>(trial.subj, param, Nints) <span class="sc">|&gt;</span></span>
-<span id="cb45-4"><a href="#cb45-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
-<span id="cb45-5"><a href="#cb45-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">cumsum</span>(<span class="fu">lag</span>(R, <span class="at">default =</span> <span class="dv">0</span>)) <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb45-6"><a href="#cb45-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb45-7"><a href="#cb45-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb45-8"><a href="#cb45-8" aria-hidden="true" tabindex="-1"></a>obs <span class="sc">|&gt;</span></span>
-<span id="cb45-9"><a href="#cb45-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
-<span id="cb45-10"><a href="#cb45-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">R =</span> <span class="fu">max</span>(R)) <span class="sc">|&gt;</span></span>
-<span id="cb45-11"><a href="#cb45-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">N =</span> <span class="fu">n</span>(), <span class="at">Events =</span> <span class="fu">sum</span>(R), <span class="at">Risk =</span> <span class="fu">mean</span>(R))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a>trial.subj <span class="ot">&lt;-</span> <span class="fu">make_subjects</span>(<span class="dv">1000</span>, param)</span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a>obs <span class="ot">&lt;-</span> <span class="fu">simulate_dgp</span>(trial.subj, param, Nints) <span class="sc">|&gt;</span></span>
+<span id="cb46-4"><a href="#cb46-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
+<span id="cb46-5"><a href="#cb46-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">cumsum</span>(<span class="fu">lag</span>(R, <span class="at">default =</span> <span class="dv">0</span>)) <span class="sc">==</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb46-6"><a href="#cb46-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb46-7"><a href="#cb46-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-8"><a href="#cb46-8" aria-hidden="true" tabindex="-1"></a>obs <span class="sc">|&gt;</span></span>
+<span id="cb46-9"><a href="#cb46-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(ID) <span class="sc">|&gt;</span></span>
+<span id="cb46-10"><a href="#cb46-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">R =</span> <span class="fu">max</span>(R)) <span class="sc">|&gt;</span></span>
+<span id="cb46-11"><a href="#cb46-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">N =</span> <span class="fu">n</span>(), <span class="at">Events =</span> <span class="fu">sum</span>(R), <span class="at">Risk =</span> <span class="fu">mean</span>(R))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 1 × 3
       N Events  Risk
@@ -1250,29 +1269,29 @@ Figure&nbsp;4.4: DAG for the dose-mediated confounding example, unrolled over th
 </div>
 <p>The figure shows the feedback loop at work. Subjects on the high dose have higher early exposure (red curve), which suppresses their biomarker. This leads to more dose interruptions, which pull their exposure back down.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>arm_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Low dose"</span> <span class="ot">=</span> <span class="st">"#2a78d6"</span>, <span class="st">"High dose"</span> <span class="ot">=</span> <span class="st">"#eb6834"</span>)</span>
-<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb47-3"><a href="#cb47-3" aria-hidden="true" tabindex="-1"></a>obs <span class="sc">|&gt;</span></span>
-<span id="cb47-4"><a href="#cb47-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Arm =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(A <span class="sc">==</span> param[[<span class="st">"a.low"</span>]], <span class="st">"Low dose"</span>, <span class="st">"High dose"</span>),</span>
-<span id="cb47-5"><a href="#cb47-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">levels =</span> <span class="fu">names</span>(arm_cols)),</span>
-<span id="cb47-6"><a href="#cb47-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">Interval =</span> Ts <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
-<span id="cb47-7"><a href="#cb47-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Arm, Interval) <span class="sc">|&gt;</span></span>
-<span id="cb47-8"><a href="#cb47-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">Exposure, E</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(E),</span>
-<span id="cb47-9"><a href="#cb47-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Biomarker, B</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(B),</span>
-<span id="cb47-10"><a href="#cb47-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Dose interruptions (fraction)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(I),</span>
-<span id="cb47-11"><a href="#cb47-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb47-12"><a href="#cb47-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span><span class="fu">c</span>(Arm, Interval), <span class="at">names_to =</span> <span class="st">"Quantity"</span>, <span class="at">values_to =</span> <span class="st">"Mean"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb47-13"><a href="#cb47-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Quantity =</span> <span class="fu">factor</span>(Quantity, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Exposure, E"</span>, <span class="st">"Biomarker, B"</span>,</span>
-<span id="cb47-14"><a href="#cb47-14" aria-hidden="true" tabindex="-1"></a>                                                <span class="st">"Dose interruptions (fraction)"</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb47-15"><a href="#cb47-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Interval, Mean, <span class="at">color =</span> Arm)) <span class="sc">+</span></span>
-<span id="cb47-16"><a href="#cb47-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb47-17"><a href="#cb47-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb47-18"><a href="#cb47-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Quantity, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb47-19"><a href="#cb47-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> arm_cols) <span class="sc">+</span></span>
-<span id="cb47-20"><a href="#cb47-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span>Nints) <span class="sc">+</span></span>
-<span id="cb47-21"><a href="#cb47-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Interval"</span>, <span class="at">y =</span> <span class="st">"Mean among subjects at risk"</span>, <span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb47-22"><a href="#cb47-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb47-23"><a href="#cb47-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>arm_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Low dose"</span> <span class="ot">=</span> <span class="st">"#2a78d6"</span>, <span class="st">"High dose"</span> <span class="ot">=</span> <span class="st">"#eb6834"</span>)</span>
+<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>obs <span class="sc">|&gt;</span></span>
+<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Arm =</span> <span class="fu">factor</span>(<span class="fu">if_else</span>(A <span class="sc">==</span> param[[<span class="st">"a.low"</span>]], <span class="st">"Low dose"</span>, <span class="st">"High dose"</span>),</span>
+<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>                      <span class="at">levels =</span> <span class="fu">names</span>(arm_cols)),</span>
+<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>         <span class="at">Interval =</span> Ts <span class="sc">+</span> <span class="dv">1</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Arm, Interval) <span class="sc">|&gt;</span></span>
+<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="st">`</span><span class="at">Exposure, E</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(E),</span>
+<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Biomarker, B</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(B),</span>
+<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>            <span class="st">`</span><span class="at">Dose interruptions (fraction)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">mean</span>(I),</span>
+<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>            <span class="at">.groups =</span> <span class="st">"drop"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(<span class="sc">-</span><span class="fu">c</span>(Arm, Interval), <span class="at">names_to =</span> <span class="st">"Quantity"</span>, <span class="at">values_to =</span> <span class="st">"Mean"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Quantity =</span> <span class="fu">factor</span>(Quantity, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Exposure, E"</span>, <span class="st">"Biomarker, B"</span>,</span>
+<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>                                                <span class="st">"Dose interruptions (fraction)"</span>))) <span class="sc">|&gt;</span></span>
+<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(Interval, Mean, <span class="at">color =</span> Arm)) <span class="sc">+</span></span>
+<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
+<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Quantity, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> arm_cols) <span class="sc">+</span></span>
+<span id="cb48-20"><a href="#cb48-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> <span class="dv">1</span><span class="sc">:</span>Nints) <span class="sc">+</span></span>
+<span id="cb48-21"><a href="#cb48-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Interval"</span>, <span class="at">y =</span> <span class="st">"Mean among subjects at risk"</span>, <span class="at">color =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb48-22"><a href="#cb48-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb48-23"><a href="#cb48-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-feedback" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1296,25 +1315,25 @@ Figure&nbsp;4.5: Mean exposure, biomarker and fraction of dose interruptions by 
 <li><strong>Adjusted for the biomarker:</strong> <code>R ~ E + B + factor(Ts)</code>, with predictions made at the median baseline biomarker value.</li>
 </ul>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a>risk_from_hazard <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, newdata) {</span>
-<span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>  newdata <span class="sc">|&gt;</span></span>
-<span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Haz =</span> <span class="fu">predict</span>(fit, <span class="at">newdata =</span> newdata, <span class="at">type =</span> <span class="st">"response"</span>)) <span class="sc">|&gt;</span></span>
-<span id="cb48-4"><a href="#cb48-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(E) <span class="sc">|&gt;</span></span>
-<span id="cb48-5"><a href="#cb48-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">-</span> Haz))</span>
-<span id="cb48-6"><a href="#cb48-6" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb48-7"><a href="#cb48-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-8"><a href="#cb48-8" aria-hidden="true" tabindex="-1"></a>pred.grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">E =</span> exposure.levels, <span class="at">Ts =</span> <span class="dv">0</span><span class="sc">:</span>(Nints <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb48-9"><a href="#cb48-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-10"><a href="#cb48-10" aria-hidden="true" tabindex="-1"></a>fit.unadj <span class="ot">&lt;-</span> <span class="fu">glm</span>(R <span class="sc">~</span> E <span class="sc">+</span> <span class="fu">factor</span>(Ts), <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
-<span id="cb48-11"><a href="#cb48-11" aria-hidden="true" tabindex="-1"></a>fit.adjB  <span class="ot">&lt;-</span> <span class="fu">glm</span>(R <span class="sc">~</span> E <span class="sc">+</span> B <span class="sc">+</span> <span class="fu">factor</span>(Ts), <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
-<span id="cb48-12"><a href="#cb48-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb48-13"><a href="#cb48-13" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb48-14"><a href="#cb48-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">risk_from_hazard</span>(fit.unadj, pred.grid) <span class="sc">|&gt;</span></span>
-<span id="cb48-15"><a href="#cb48-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Unadjusted"</span>),</span>
-<span id="cb48-16"><a href="#cb48-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">risk_from_hazard</span>(fit.adjB, pred.grid <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">B =</span> B0.med)) <span class="sc">|&gt;</span></span>
-<span id="cb48-17"><a href="#cb48-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Adjusted for B"</span>)</span>
-<span id="cb48-18"><a href="#cb48-18" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb48-19"><a href="#cb48-19" aria-hidden="true" tabindex="-1"></a>naive</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>risk_from_hazard <span class="ot">&lt;-</span> <span class="cf">function</span>(fit, newdata) {</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>  newdata <span class="sc">|&gt;</span></span>
+<span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Haz =</span> <span class="fu">predict</span>(fit, <span class="at">newdata =</span> newdata, <span class="at">type =</span> <span class="st">"response"</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(E) <span class="sc">|&gt;</span></span>
+<span id="cb49-5"><a href="#cb49-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarise</span>(<span class="at">Risk =</span> <span class="dv">1</span> <span class="sc">-</span> <span class="fu">prod</span>(<span class="dv">1</span> <span class="sc">-</span> Haz))</span>
+<span id="cb49-6"><a href="#cb49-6" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb49-7"><a href="#cb49-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-8"><a href="#cb49-8" aria-hidden="true" tabindex="-1"></a>pred.grid <span class="ot">&lt;-</span> tidyr<span class="sc">::</span><span class="fu">expand_grid</span>(<span class="at">E =</span> exposure.levels, <span class="at">Ts =</span> <span class="dv">0</span><span class="sc">:</span>(Nints <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb49-9"><a href="#cb49-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-10"><a href="#cb49-10" aria-hidden="true" tabindex="-1"></a>fit.unadj <span class="ot">&lt;-</span> <span class="fu">glm</span>(R <span class="sc">~</span> E <span class="sc">+</span> <span class="fu">factor</span>(Ts), <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
+<span id="cb49-11"><a href="#cb49-11" aria-hidden="true" tabindex="-1"></a>fit.adjB  <span class="ot">&lt;-</span> <span class="fu">glm</span>(R <span class="sc">~</span> E <span class="sc">+</span> B <span class="sc">+</span> <span class="fu">factor</span>(Ts), <span class="at">family =</span> binomial, <span class="at">data =</span> obs)</span>
+<span id="cb49-12"><a href="#cb49-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb49-13"><a href="#cb49-13" aria-hidden="true" tabindex="-1"></a>naive <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb49-14"><a href="#cb49-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">risk_from_hazard</span>(fit.unadj, pred.grid) <span class="sc">|&gt;</span></span>
+<span id="cb49-15"><a href="#cb49-15" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Unadjusted"</span>),</span>
+<span id="cb49-16"><a href="#cb49-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">risk_from_hazard</span>(fit.adjB, pred.grid <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">B =</span> B0.med)) <span class="sc">|&gt;</span></span>
+<span id="cb49-17"><a href="#cb49-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Adjusted for B"</span>)</span>
+<span id="cb49-18"><a href="#cb49-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb49-19"><a href="#cb49-19" aria-hidden="true" tabindex="-1"></a>naive</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 10 × 3
        E  Risk Method        
@@ -1344,63 +1363,63 @@ Figure&nbsp;4.5: Mean exposure, biomarker and fraction of dose interruptions by 
 <p>No model is needed for exposure itself, because the intervention sets it. <code>gformula()</code> still requires a model statement for every covariate, so we give exposure a dummy model <code>E ~ 1</code>. As a consequence, the natural-course estimate in the output is not meaningful and is ignored.</p>
 <p>The biomarker model is not one of the covariate types built into <code>gfoRmula</code>, so we supply custom fitting and prediction functions. The prediction function draws a new biomarker value with the fitted proportional error, mirroring the data-generating process. Its <code>...</code> argument is required, because <code>gformula()</code> passes the intervention arguments on to custom prediction functions.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a>bm_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(covparams, covname, obs_data, j) {</span>
-<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a>  nlme<span class="sc">::</span><span class="fu">gnls</span>(</span>
-<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>    B <span class="sc">~</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(lkB))) <span class="sc">*</span> B0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> lag1_E <span class="sc">/</span> <span class="fu">exp</span>(lIE50)) <span class="sc">+</span></span>
-<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(lkB)) <span class="sc">*</span> lag1_B,</span>
-<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data    =</span> obs_data,</span>
-<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">params  =</span> lkB <span class="sc">+</span> lIE50 <span class="sc">~</span> <span class="dv">1</span>,</span>
-<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">start   =</span> <span class="fu">list</span>(<span class="at">lkB =</span> <span class="fu">log</span>(<span class="fl">0.25</span>), <span class="at">lIE50 =</span> <span class="fu">log</span>(<span class="fl">1.5</span>)),</span>
-<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">weights =</span> nlme<span class="sc">::</span><span class="fu">varPower</span>(<span class="at">value =</span> <span class="dv">1</span>, <span class="at">fixed =</span> <span class="dv">1</span>)</span>
-<span id="cb50-9"><a href="#cb50-9" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb50-10"><a href="#cb50-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb50-11"><a href="#cb50-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb50-12"><a href="#cb50-12" aria-hidden="true" tabindex="-1"></a>bm_pred <span class="ot">&lt;-</span> <span class="cf">function</span>(obs_data, newdf, fitcov, time_name, t, condition,</span>
-<span id="cb50-13"><a href="#cb50-13" aria-hidden="true" tabindex="-1"></a>                    covname, ...) {</span>
-<span id="cb50-14"><a href="#cb50-14" aria-hidden="true" tabindex="-1"></a>  mu <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">predict</span>(fitcov, <span class="at">newdata =</span> newdf))</span>
-<span id="cb50-15"><a href="#cb50-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pmax</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(mu), mu, fitcov<span class="sc">$</span>sigma <span class="sc">*</span> <span class="fu">abs</span>(mu)), <span class="fl">0.001</span>)</span>
-<span id="cb50-16"><a href="#cb50-16" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>bm_fit <span class="ot">&lt;-</span> <span class="cf">function</span>(covparams, covname, obs_data, j) {</span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  nlme<span class="sc">::</span><span class="fu">gnls</span>(</span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>    B <span class="sc">~</span> (<span class="dv">1</span> <span class="sc">-</span> <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(lkB))) <span class="sc">*</span> B0 <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> lag1_E <span class="sc">/</span> <span class="fu">exp</span>(lIE50)) <span class="sc">+</span></span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>      <span class="fu">exp</span>(<span class="sc">-</span><span class="fu">exp</span>(lkB)) <span class="sc">*</span> lag1_B,</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">data    =</span> obs_data,</span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">params  =</span> lkB <span class="sc">+</span> lIE50 <span class="sc">~</span> <span class="dv">1</span>,</span>
+<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">start   =</span> <span class="fu">list</span>(<span class="at">lkB =</span> <span class="fu">log</span>(<span class="fl">0.25</span>), <span class="at">lIE50 =</span> <span class="fu">log</span>(<span class="fl">1.5</span>)),</span>
+<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">weights =</span> nlme<span class="sc">::</span><span class="fu">varPower</span>(<span class="at">value =</span> <span class="dv">1</span>, <span class="at">fixed =</span> <span class="dv">1</span>)</span>
+<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>bm_pred <span class="ot">&lt;-</span> <span class="cf">function</span>(obs_data, newdf, fitcov, time_name, t, condition,</span>
+<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>                    covname, ...) {</span>
+<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>  mu <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">predict</span>(fitcov, <span class="at">newdata =</span> newdf))</span>
+<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pmax</span>(<span class="fu">rnorm</span>(<span class="fu">length</span>(mu), mu, fitcov<span class="sc">$</span>sigma <span class="sc">*</span> <span class="fu">abs</span>(mu)), <span class="fl">0.001</span>)</span>
+<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>}</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>One static intervention is defined for each exposure level. They are built as a named list (<code>intervention1.E</code>, <code>intervention2.E</code>, …) and passed to <code>gformula()</code> with <code>do.call()</code>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a>interventions <span class="ot">&lt;-</span> <span class="fu">setNames</span>(</span>
-<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(exposure.levels, <span class="cf">function</span>(e) <span class="fu">list</span>(static, <span class="fu">rep</span>(e, Nints))),</span>
-<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">"intervention"</span>, <span class="fu">seq_along</span>(exposure.levels), <span class="st">".E"</span>)</span>
-<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a>gf_args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb51-7"><a href="#cb51-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">obs_data          =</span> <span class="fu">as.data.table</span>(obs <span class="sc">|&gt;</span> <span class="fu">select</span>(ID, Ts, B0, B, E, R)),</span>
-<span id="cb51-8"><a href="#cb51-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">id                =</span> <span class="st">"ID"</span>,</span>
-<span id="cb51-9"><a href="#cb51-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_name         =</span> <span class="st">"Ts"</span>,</span>
-<span id="cb51-10"><a href="#cb51-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_points       =</span> Nints,</span>
-<span id="cb51-11"><a href="#cb51-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">covnames          =</span> <span class="fu">c</span>(<span class="st">"E"</span>, <span class="st">"B"</span>),</span>
-<span id="cb51-12"><a href="#cb51-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">covtypes          =</span> <span class="fu">c</span>(<span class="st">"normal"</span>, <span class="st">"custom"</span>),</span>
-<span id="cb51-13"><a href="#cb51-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dummy model statements: E is set by the intervention, and B uses bm_fit.</span></span>
-<span id="cb51-14"><a href="#cb51-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The B statement must mention the lagged terms so gformula() creates them.</span></span>
-<span id="cb51-15"><a href="#cb51-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">covparams         =</span> <span class="fu">list</span>(<span class="at">covmodels =</span> <span class="fu">c</span>(E <span class="sc">~</span> <span class="dv">1</span>, B <span class="sc">~</span> lag1_E <span class="sc">+</span> lag1_B <span class="sc">+</span> B0)),</span>
-<span id="cb51-16"><a href="#cb51-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">covfits_custom    =</span> <span class="fu">c</span>(<span class="cn">NA</span>, bm_fit),</span>
-<span id="cb51-17"><a href="#cb51-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">covpredict_custom =</span> <span class="fu">c</span>(<span class="cn">NA</span>, bm_pred),</span>
-<span id="cb51-18"><a href="#cb51-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">histories         =</span> <span class="fu">c</span>(lagged),</span>
-<span id="cb51-19"><a href="#cb51-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">histvars          =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"E"</span>, <span class="st">"B"</span>)),</span>
-<span id="cb51-20"><a href="#cb51-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">basecovs          =</span> <span class="st">"B0"</span>,</span>
-<span id="cb51-21"><a href="#cb51-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_name      =</span> <span class="st">"R"</span>,</span>
-<span id="cb51-22"><a href="#cb51-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_type      =</span> <span class="st">"survival"</span>,</span>
-<span id="cb51-23"><a href="#cb51-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymodel            =</span> R <span class="sc">~</span> E <span class="sc">+</span> B,</span>
-<span id="cb51-24"><a href="#cb51-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">int_descript      =</span> <span class="fu">paste</span>(<span class="st">"E ="</span>, exposure.levels),</span>
-<span id="cb51-25"><a href="#cb51-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsimul            =</span> <span class="dv">10000</span>,</span>
-<span id="cb51-26"><a href="#cb51-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed              =</span> <span class="dv">2026</span>,</span>
-<span id="cb51-27"><a href="#cb51-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">model_fits        =</span> <span class="cn">TRUE</span></span>
-<span id="cb51-28"><a href="#cb51-28" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb51-29"><a href="#cb51-29" aria-hidden="true" tabindex="-1"></a>gf_fit2 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(gformula, <span class="fu">c</span>(gf_args, interventions))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>interventions <span class="ot">&lt;-</span> <span class="fu">setNames</span>(</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(exposure.levels, <span class="cf">function</span>(e) <span class="fu">list</span>(static, <span class="fu">rep</span>(e, Nints))),</span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">paste0</span>(<span class="st">"intervention"</span>, <span class="fu">seq_along</span>(exposure.levels), <span class="st">".E"</span>)</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-6"><a href="#cb52-6" aria-hidden="true" tabindex="-1"></a>gf_args <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb52-7"><a href="#cb52-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">obs_data          =</span> <span class="fu">as.data.table</span>(obs <span class="sc">|&gt;</span> <span class="fu">select</span>(ID, Ts, B0, B, E, R)),</span>
+<span id="cb52-8"><a href="#cb52-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">id                =</span> <span class="st">"ID"</span>,</span>
+<span id="cb52-9"><a href="#cb52-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_name         =</span> <span class="st">"Ts"</span>,</span>
+<span id="cb52-10"><a href="#cb52-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">time_points       =</span> Nints,</span>
+<span id="cb52-11"><a href="#cb52-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">covnames          =</span> <span class="fu">c</span>(<span class="st">"E"</span>, <span class="st">"B"</span>),</span>
+<span id="cb52-12"><a href="#cb52-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">covtypes          =</span> <span class="fu">c</span>(<span class="st">"normal"</span>, <span class="st">"custom"</span>),</span>
+<span id="cb52-13"><a href="#cb52-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Dummy model statements: E is set by the intervention, and B uses bm_fit.</span></span>
+<span id="cb52-14"><a href="#cb52-14" aria-hidden="true" tabindex="-1"></a>  <span class="co"># The B statement must mention the lagged terms so gformula() creates them.</span></span>
+<span id="cb52-15"><a href="#cb52-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">covparams         =</span> <span class="fu">list</span>(<span class="at">covmodels =</span> <span class="fu">c</span>(E <span class="sc">~</span> <span class="dv">1</span>, B <span class="sc">~</span> lag1_E <span class="sc">+</span> lag1_B <span class="sc">+</span> B0)),</span>
+<span id="cb52-16"><a href="#cb52-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">covfits_custom    =</span> <span class="fu">c</span>(<span class="cn">NA</span>, bm_fit),</span>
+<span id="cb52-17"><a href="#cb52-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">covpredict_custom =</span> <span class="fu">c</span>(<span class="cn">NA</span>, bm_pred),</span>
+<span id="cb52-18"><a href="#cb52-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">histories         =</span> <span class="fu">c</span>(lagged),</span>
+<span id="cb52-19"><a href="#cb52-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">histvars          =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"E"</span>, <span class="st">"B"</span>)),</span>
+<span id="cb52-20"><a href="#cb52-20" aria-hidden="true" tabindex="-1"></a>  <span class="at">basecovs          =</span> <span class="st">"B0"</span>,</span>
+<span id="cb52-21"><a href="#cb52-21" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_name      =</span> <span class="st">"R"</span>,</span>
+<span id="cb52-22"><a href="#cb52-22" aria-hidden="true" tabindex="-1"></a>  <span class="at">outcome_type      =</span> <span class="st">"survival"</span>,</span>
+<span id="cb52-23"><a href="#cb52-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">ymodel            =</span> R <span class="sc">~</span> E <span class="sc">+</span> B,</span>
+<span id="cb52-24"><a href="#cb52-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">int_descript      =</span> <span class="fu">paste</span>(<span class="st">"E ="</span>, exposure.levels),</span>
+<span id="cb52-25"><a href="#cb52-25" aria-hidden="true" tabindex="-1"></a>  <span class="at">nsimul            =</span> <span class="dv">10000</span>,</span>
+<span id="cb52-26"><a href="#cb52-26" aria-hidden="true" tabindex="-1"></a>  <span class="at">seed              =</span> <span class="dv">2026</span>,</span>
+<span id="cb52-27"><a href="#cb52-27" aria-hidden="true" tabindex="-1"></a>  <span class="at">model_fits        =</span> <span class="cn">TRUE</span></span>
+<span id="cb52-28"><a href="#cb52-28" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb52-29"><a href="#cb52-29" aria-hidden="true" tabindex="-1"></a>gf_fit2 <span class="ot">&lt;-</span> <span class="fu">do.call</span>(gformula, <span class="fu">c</span>(gf_args, interventions))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The fitted models recover the data-generating parameters reasonably well. The true values are <span class="math inline">\(\log k_B = -1.386\)</span>, <span class="math inline">\(\log IE_{50} = 0.405\)</span>, <span class="math inline">\(\alpha_E = 0.25\)</span> and <span class="math inline">\(\alpha_B = 3\)</span>. The outcome model’s coefficient for <span class="math inline">\(B\)</span> estimates <span class="math inline">\(-\alpha_B\)</span>, because the data-generating process uses <span class="math inline">\(\tilde B - B_t\)</span>.</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(gf_fit2<span class="sc">$</span>fits<span class="sc">$</span>B)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb53"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb53-1"><a href="#cb53-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(gf_fit2<span class="sc">$</span>fits<span class="sc">$</span>B)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>      lkB     lIE50 
 -1.417320  0.468671 </code></pre>
 </div>
-<div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(gf_fit2<span class="sc">$</span>fits<span class="sc">$</span>R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(gf_fit2<span class="sc">$</span>fits<span class="sc">$</span>R)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(Intercept)           E           B 
  -0.6227833   0.1271699  -3.0744044 </code></pre>
@@ -1408,12 +1427,12 @@ Figure&nbsp;4.5: Mean exposure, biomarker and fraction of dose interruptions by 
 </div>
 <p>The risk by the end of follow-up under each intervention is in the last time point of the results:</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a>gform <span class="ot">&lt;-</span> gf_fit2<span class="sc">$</span>result <span class="sc">|&gt;</span></span>
-<span id="cb56-2"><a href="#cb56-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
-<span id="cb56-3"><a href="#cb56-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(k <span class="sc">==</span> Nints <span class="sc">-</span> <span class="dv">1</span>, Interv. <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
-<span id="cb56-4"><a href="#cb56-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">E =</span> exposure.levels[Interv.], <span class="at">Risk =</span> <span class="st">`</span><span class="at">g-form risk</span><span class="st">`</span>,</span>
-<span id="cb56-5"><a href="#cb56-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">Method =</span> <span class="st">"G-formula"</span>)</span>
-<span id="cb56-6"><a href="#cb56-6" aria-hidden="true" tabindex="-1"></a>gform</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>gform <span class="ot">&lt;-</span> gf_fit2<span class="sc">$</span>result <span class="sc">|&gt;</span></span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">as_tibble</span>() <span class="sc">|&gt;</span></span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(k <span class="sc">==</span> Nints <span class="sc">-</span> <span class="dv">1</span>, Interv. <span class="sc">!=</span> <span class="dv">0</span>) <span class="sc">|&gt;</span></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">transmute</span>(<span class="at">E =</span> exposure.levels[Interv.], <span class="at">Risk =</span> <span class="st">`</span><span class="at">g-form risk</span><span class="st">`</span>,</span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a>            <span class="at">Method =</span> <span class="st">"G-formula"</span>)</span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>gform</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 3
       E  Risk Method   
@@ -1429,17 +1448,17 @@ Figure&nbsp;4.5: Mean exposure, biomarker and fraction of dose interruptions by 
 <section id="comparing-the-estimates-1" class="level4" data-number="4.2.4.2">
 <h4 data-number="4.2.4.2" class="anchored" data-anchor-id="comparing-the-estimates-1"><span class="header-section-number">4.2.4.2</span> Comparing the estimates</h4>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a>er_all <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
-<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a>  truth <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Truth"</span>),</span>
-<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a>  gform,</span>
-<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a>  naive</span>
-<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
-<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="fu">factor</span>(Method, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Truth"</span>, <span class="st">"G-formula"</span>,</span>
-<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">"Unadjusted"</span>, <span class="st">"Adjusted for B"</span>)))</span>
-<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb58-9"><a href="#cb58-9" aria-hidden="true" tabindex="-1"></a>er_all <span class="sc">|&gt;</span></span>
-<span id="cb58-10"><a href="#cb58-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Method, E, Risk) <span class="sc">|&gt;</span></span>
-<span id="cb58-11"><a href="#cb58-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Method, <span class="at">values_from =</span> Risk)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb59"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb59-1"><a href="#cb59-1" aria-hidden="true" tabindex="-1"></a>er_all <span class="ot">&lt;-</span> <span class="fu">bind_rows</span>(</span>
+<span id="cb59-2"><a href="#cb59-2" aria-hidden="true" tabindex="-1"></a>  truth <span class="sc">|&gt;</span> <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="st">"Truth"</span>),</span>
+<span id="cb59-3"><a href="#cb59-3" aria-hidden="true" tabindex="-1"></a>  gform,</span>
+<span id="cb59-4"><a href="#cb59-4" aria-hidden="true" tabindex="-1"></a>  naive</span>
+<span id="cb59-5"><a href="#cb59-5" aria-hidden="true" tabindex="-1"></a>) <span class="sc">|&gt;</span></span>
+<span id="cb59-6"><a href="#cb59-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">Method =</span> <span class="fu">factor</span>(Method, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Truth"</span>, <span class="st">"G-formula"</span>,</span>
+<span id="cb59-7"><a href="#cb59-7" aria-hidden="true" tabindex="-1"></a>                                            <span class="st">"Unadjusted"</span>, <span class="st">"Adjusted for B"</span>)))</span>
+<span id="cb59-8"><a href="#cb59-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb59-9"><a href="#cb59-9" aria-hidden="true" tabindex="-1"></a>er_all <span class="sc">|&gt;</span></span>
+<span id="cb59-10"><a href="#cb59-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(Method, E, Risk) <span class="sc">|&gt;</span></span>
+<span id="cb59-11"><a href="#cb59-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(<span class="at">names_from =</span> Method, <span class="at">values_from =</span> Risk)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 5 × 5
       E Truth `G-formula` Unadjusted `Adjusted for B`
@@ -1452,27 +1471,27 @@ Figure&nbsp;4.5: Mean exposure, biomarker and fraction of dose interruptions by 
 </div>
 </div>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>method_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Truth"</span> <span class="ot">=</span> <span class="st">"#0b0b0b"</span>, <span class="st">"G-formula"</span> <span class="ot">=</span> <span class="st">"#2a78d6"</span>,</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Unadjusted"</span> <span class="ot">=</span> <span class="st">"#eb6834"</span>, <span class="st">"Adjusted for B"</span> <span class="ot">=</span> <span class="st">"#1baf7a"</span>)</span>
-<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(er_all, <span class="fu">aes</span>(E, Risk, <span class="at">color =</span> Method, <span class="at">linetype =</span> Method)) <span class="sc">+</span></span>
-<span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb60-6"><a href="#cb60-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb60-7"><a href="#cb60-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> er_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(E <span class="sc">==</span> <span class="fu">max</span>(E)),</span>
-<span id="cb60-8"><a href="#cb60-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">label =</span> Method), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>, <span class="at">size =</span> <span class="fl">3.5</span>,</span>
-<span id="cb60-9"><a href="#cb60-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">color =</span> <span class="st">"#52514e"</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb60-10"><a href="#cb60-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> method_cols) <span class="sc">+</span></span>
-<span id="cb60-11"><a href="#cb60-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Truth"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"G-formula"</span> <span class="ot">=</span> <span class="st">"solid"</span>,</span>
-<span id="cb60-12"><a href="#cb60-12" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Unadjusted"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
-<span id="cb60-13"><a href="#cb60-13" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Adjusted for B"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)) <span class="sc">+</span></span>
-<span id="cb60-14"><a href="#cb60-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> exposure.levels,</span>
-<span id="cb60-15"><a href="#cb60-15" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.35</span>))) <span class="sc">+</span></span>
-<span id="cb60-16"><a href="#cb60-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
-<span id="cb60-17"><a href="#cb60-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Exposure held fixed in every interval, e"</span>,</span>
-<span id="cb60-18"><a href="#cb60-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Risk of event by interval 10"</span>,</span>
-<span id="cb60-19"><a href="#cb60-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
-<span id="cb60-20"><a href="#cb60-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
-<span id="cb60-21"><a href="#cb60-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode cell-code" id="cb61"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb61-1"><a href="#cb61-1" aria-hidden="true" tabindex="-1"></a>method_cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Truth"</span> <span class="ot">=</span> <span class="st">"#0b0b0b"</span>, <span class="st">"G-formula"</span> <span class="ot">=</span> <span class="st">"#2a78d6"</span>,</span>
+<span id="cb61-2"><a href="#cb61-2" aria-hidden="true" tabindex="-1"></a>                 <span class="st">"Unadjusted"</span> <span class="ot">=</span> <span class="st">"#eb6834"</span>, <span class="st">"Adjusted for B"</span> <span class="ot">=</span> <span class="st">"#1baf7a"</span>)</span>
+<span id="cb61-3"><a href="#cb61-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb61-4"><a href="#cb61-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(er_all, <span class="fu">aes</span>(E, Risk, <span class="at">color =</span> Method, <span class="at">linetype =</span> Method)) <span class="sc">+</span></span>
+<span id="cb61-5"><a href="#cb61-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb61-6"><a href="#cb61-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb61-7"><a href="#cb61-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="at">data =</span> er_all <span class="sc">|&gt;</span> <span class="fu">filter</span>(E <span class="sc">==</span> <span class="fu">max</span>(E)),</span>
+<span id="cb61-8"><a href="#cb61-8" aria-hidden="true" tabindex="-1"></a>            <span class="fu">aes</span>(<span class="at">label =</span> Method), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>, <span class="at">size =</span> <span class="fl">3.5</span>,</span>
+<span id="cb61-9"><a href="#cb61-9" aria-hidden="true" tabindex="-1"></a>            <span class="at">color =</span> <span class="st">"#52514e"</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb61-10"><a href="#cb61-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> method_cols) <span class="sc">+</span></span>
+<span id="cb61-11"><a href="#cb61-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_linetype_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"Truth"</span> <span class="ot">=</span> <span class="st">"solid"</span>, <span class="st">"G-formula"</span> <span class="ot">=</span> <span class="st">"solid"</span>,</span>
+<span id="cb61-12"><a href="#cb61-12" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Unadjusted"</span> <span class="ot">=</span> <span class="st">"dashed"</span>,</span>
+<span id="cb61-13"><a href="#cb61-13" aria-hidden="true" tabindex="-1"></a>                                   <span class="st">"Adjusted for B"</span> <span class="ot">=</span> <span class="st">"dashed"</span>)) <span class="sc">+</span></span>
+<span id="cb61-14"><a href="#cb61-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_x_continuous</span>(<span class="at">breaks =</span> exposure.levels,</span>
+<span id="cb61-15"><a href="#cb61-15" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">expansion</span>(<span class="at">mult =</span> <span class="fu">c</span>(<span class="fl">0.05</span>, <span class="fl">0.35</span>))) <span class="sc">+</span></span>
+<span id="cb61-16"><a href="#cb61-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="cn">NA</span>)) <span class="sc">+</span></span>
+<span id="cb61-17"><a href="#cb61-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Exposure held fixed in every interval, e"</span>,</span>
+<span id="cb61-18"><a href="#cb61-18" aria-hidden="true" tabindex="-1"></a>       <span class="at">y =</span> <span class="st">"Risk of event by interval 10"</span>,</span>
+<span id="cb61-19"><a href="#cb61-19" aria-hidden="true" tabindex="-1"></a>       <span class="at">color =</span> <span class="cn">NULL</span>, <span class="at">linetype =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb61-20"><a href="#cb61-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>(<span class="at">base_size =</span> <span class="dv">12</span>) <span class="sc">+</span></span>
+<span id="cb61-21"><a href="#cb61-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"top"</span>, <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output-display">
 <div id="fig-er-comparison" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -1502,6 +1521,9 @@ Braniff, N. 2026. <span>“Causal Exposure Response Analysis: Estimands, Time-Va
 </div>
 <div id="ref-Hernan2024-whatif" class="csl-entry" role="listitem">
 Hernán, Miguel A, and James M Robins. 2024. <em>Causal Inference: What If</em>. Boca Raton: Chapman &amp; Hall/CRC.
+</div>
+<div id="ref-Hoffman2022-gcomp-visual" class="csl-entry" role="listitem">
+Hoffman, Katherine L. 2022. <span>“A Visual Guide to <span>G-Computation</span>.”</span> GitHub repository: causal-inference-visual-guides. <a href="https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf">https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf</a>.
 </div>
 <div id="ref-McGrath2020-gformula" class="csl-entry" role="listitem">
 McGrath, Sean, Victoria Lin, Zilu Zhang, Lucia C Petito, Roger W Logan, Miguel A Hernán, and Jessica G Young. 2020. <span>“<span class="nocase">gfoRmula</span>: An <span>R</span> Package for Estimating the Effects of Sustained Treatment Strategies via the Parametric g-Formula.”</span> <em>Patterns</em> 1 (3): 100008. <a href="https://doi.org/10.1016/j.patter.2020.100008">https://doi.org/10.1016/j.patter.2020.100008</a>.
