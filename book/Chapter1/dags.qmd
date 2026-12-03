@@ -82,9 +82,9 @@ Pharmacometrics and causal inference grew up in different communities, and sever
 
 | Term | In causal inference | In pharmacometrics |
 |------|---------------------|--------------------|
-| Exposure | The variable whose causal effect is of interest, often denoted $A$. It may be a dose, a concentration, a drug, a behavior, etc. Synonymous with "treatment" | Drug concentration in the body $C(t)$, or a summary of the concentration–time profile over a dosing interval ($AUC$, $C_{max}$, $C_{trough}$) |
-| Treatment or Intervention | Synonyms for exposure. It could correspond to a variable that is actually subject to manipulation, or to a merely hypothetical manipulation | Typically a variable like dose that is actually subject to manipulation |
-| Time-varying exposure | An exposure whose value can change over follow-up, e.g. could be time-varying dose | The concentration–time profile, $C(t)$. |
+| Exposure | The variable whose causal effect is of interest, often denoted $A$. It may be a dose, a concentration, a drug, a behavior, etc. Synonymous with "treatment". | Drug concentration in the body $C(t)$, or a summary of the concentration–time profile over a dosing interval ($AUC$, $C_{max}$, $C_{trough}$) |
+| Treatment or Intervention | Synonyms for exposure. It could correspond to a variable that is actually subject to manipulation, or to a merely hypothetical manipulation. | Typically a variable like dose that is actually subject to manipulation. |
+| Time-varying exposure | An exposure whose value can change over follow-up, e.g. could be time-varying dose. | The concentration–time profile, $C(t)$. |
 | Point exposure | An exposure that nominally occurs at a single point in time, as opposed to one that varies over follow-up. | Understood most naturally as a concentration at a specified time.  |
 
 : Terms with different meanings in causal inference and pharmacometrics. {#tbl-terminology tbl-colwidths="[16,42,42]"}
@@ -121,7 +121,7 @@ From a causal perspective, the distinctive feature of a randomized controlled tr
 
 Because the trial was randomized, we know that neither $L$ nor $U$ is a cause of $D$. Note that this important knowledge is conveyed in the graph by the _absence_ of arrows into $D$. This is a special case of a more general principle: depicted arrows merely indicate the plausibility of a causal relationship, while the most consequential assumptions are indicated by the arrows that are _not_ there. 
 
-Strictly from a causal inference perspective, there would be no need to adjust for either $L$ or $U$ in analyzing data from this RCT. Because $D$ and $R$ cannot have any common causes in this RCT setting, there can be no confounding, and there is therefore no need -- again, from a causal inference perspective -- for adjustment. However, this is a limited perspective that doesn't tell the whole story. The special preoccupation of causal inference is _bias_, and there is no opportunity for bias due to confounding in the above scenario. On the other hand _precision_  never ceases to important (even if our DAG has nothing to say about it), and precision in statistical estimation can often be improved by adjusting for covariates such as $L$, even when such adjustment is not needed to remove bias. In the RCT context, such covariates are sometimes referred to as *precision* covariates. The special power of RCTs is that they result in marginally unbiased estimates of treatment effects, even if there are many unknown factors like $U$ that influence the response. 
+Strictly from a causal inference perspective, there would be no need to adjust for either $L$ or $U$ in analyzing data from this RCT. Because $D$ and $R$ cannot have any common causes in this RCT setting, there can be no confounding, and there is therefore no need -- again, from a causal inference perspective -- for adjustment. However, this is a limited perspective that doesn't tell the whole story. The special preoccupation of causal inference is _bias_, and there is no opportunity for bias due to confounding in the above scenario. On the other hand, _precision_  never ceases to important (even if our DAG has nothing to say about it), and precision in statistical estimation can often be improved by adjusting for covariates such as $L$, even when such adjustment is not needed to remove bias. In the RCT context, such covariates are sometimes referred to as *precision* covariates. The special power of RCTs is that they result in marginally unbiased estimates of treatment effects, even if there are many unknown factors like $U$ that influence the response. 
 
 
 ### Exposure as a Mediator of Dose-Response
@@ -160,7 +160,7 @@ $$\text{Total effect} = \text{Direct effect } (D \to R) + \text{Indirect effect 
 This distinction matters in practice: when the measured exposure (e.g. plasma AUC) is a poor
 proxy for exposure at the site of action — such as the brain or lungs — the D-to-E-to-R path
 alone may not capture the full effect of dose on response.
-In such settings, estimating the total effect of $D$ on $R$ directly is a more robust target.
+In such settings, estimating the total effect of $D$ on $R$ directly is a more easily defensible (albeit less informative) goal.
 
 ```{r, echo=FALSE}
 #| label: fig-der-direct
@@ -184,7 +184,7 @@ In such settings, estimating the total effect of $D$ on $R$ directly is a more r
 
 ### Exposure-Response
 
-In some cases, e.g. for many systemically acting small molecules, there may be good reason to believe that systemic exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by @Braniff2026-causalER
+In some cases, e.g. for many systemically acting small molecules, there may be good reason to believe that systemic exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by @Braniff2026-causalER.
 
 > While dose is a natural intervention variable, dose–response inference is specific to the formulation, regimen, and delivery mechanism studied and does not generalize readily across many design dimensions relevant to development. A key contribution of ER analysis is the decomposition of the dose-exposure-response relation into two separable questions: is the dose achieving adequate exposure, and is that exposure sufficient to drive response? This decomposition enables modular optimization so that formulation, regimen, and delivery can be modified while maintaining clear exposure targets, guiding development across changing phases and populations.
 

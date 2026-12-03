@@ -18,7 +18,7 @@ An estimand is defined by five attributes:
 2. **Population**: the patients targeted by the clinical question.
 3. **Variable (endpoint)**: the quantity measured on each patient to address the question.
 4. **Intercurrent events**: how events occurring after treatment initiation that affect the interpretation or existence of the endpoint (e.g. treatment discontinuation, dose reduction, rescue medication, death) are accounted for.
-5. **Population-level summary**: the summary measure used to compare treatment conditions (e.g. a difference in means, a risk ratio, a hazard ratio).
+5. **Population-level summary**: the summary measure used to compare treatment conditions (e.g. a difference in means, a risk ratio, a hazard ratio), or a non-comparative summary measure of response (the use of non-comparative summaries is generally not discussed in the estimand literature, but the general framework does not rule out such summaries, and they are arguably more helpful for some GO / NO GO and dose selection problems). 
 
 The fourth attribute is the main novelty of the addendum. ICH E9(R1) describes five strategies for handling intercurrent events:
 
@@ -156,7 +156,7 @@ A number of the other variants of causal effects are simply special cases of con
 
 ## Dose-exposure-response Estimands
 
-A typical development program proceeds by selecting doses primarily based on Phase 2 data, and then confirming the efficacy and safety at the given dose(s) in Phase 3. Whereas hypothetical questions may appropriately play a greater role in earlier stages of development, the late development context  gives increasing consideration to directly pragmatic questions about use, "in the wild". (For example, in early development, the question, "What would have been the efficacy if adherence to the prescribed dosing regimen had been better?" will be relevant if it is possible to achieve better adherence with, e.g., changes in formulation or route of administration or dosing frequency; such hypotheticals become less relevant in later development when the goal confirm that a particular posology achieves acceptable benefit risk. @Bartels2025-jq examines a hypothetical estimand of this nature.) Late development is therefore a context where treatment policy estimands have special relevance @Fleming2025-gm. Several examples of such estimands for the purpose of dose selection and dose justification in the late development context were considered in @Bartels2026-eh. 
+A typical development program proceeds by selecting doses primarily based on Phase 2 data, and then confirming the efficacy and safety at the given dose(s) in Phase 3. Whereas hypothetical questions may appropriately play a greater role in earlier stages of development, the late development context  gives increasing consideration to directly pragmatic questions about use, "in the wild". (For example, in early development, the question, "What would have been the efficacy if adherence to the prescribed dosing regimen had been better?" will be relevant if it is possible to achieve better adherence with, e.g., changes in formulation or route of administration or dosing frequency; such hypotheticals become less relevant in later development when the goal is to confirm that a particular posology achieves acceptable benefit risk. @Bartels2025-jq examines a hypothetical estimand of this nature.) Late development is therefore a context where treatment policy estimands have special relevance (@Fleming2025-gm). Several examples of such estimands for the purpose of dose selection and dose justification in the late development context were considered in @Bartels2026-eh. 
 
 The presumed causal structure in @Bartels2026-eh is summarized in the following DAG. Note that we appear to have broken our own rules, since the graph includes undirected edges (with no arrowheads) between the covariate ("L") variables. This is just our way of signaling that the variables represented in these three nodes have a joint distribution with a statistical dependence structure that we acknowledge without bothering to explain the causal dependencies that give rise to the statistical dependencies (it turns out that we don't need to specify that level of detail for the relevant derivations to work). 
 
@@ -264,7 +264,7 @@ In the first scenario, we treat dose reduction itself as the endpoint of interes
 The DAG expresses our assumptions, and our estimand may be expressed as:
 
 $$ E\left[R(D=d) \,\,| \,\, \mathit{ATLL}\right] $$ 
-For now we defer the question of how best to estimate this quantity. We will come to that in later chapters in our discussion of adjustment methods such as $g$-estimation. 
+For now we defer the question of how best to estimate this quantity. We will come to that in later chapters in our discussion of adjustment methods such as $g$-computation. 
 
 
 ### Scenario 2: Forced to choose treatment policy or hypothetical estimand
