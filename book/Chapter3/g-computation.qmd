@@ -42,7 +42,7 @@ In terms of practical skills, it will be helpful to think of these problems in t
 
 1. Dealing with baseline confounding only. In this context, the proper "g-formula compliant" simulations can easily be coded up "by hand", and there is no limitation of the types of models that we can use.  
 2. Dealing with time-varying confounding using discrete-time models. When time-varying confounding is in play, the proper "g-formula compliant" simulations are somewhat complex. Rather than code up these simulations "by hand", we will use the R package `gfoRmula`, which facilitates these simulations for discrete-time models. 
-3. It is important to note that g-formula is not an approach to modeling per se, but is rather a means of deriving inferences from fitted models (or from observed means, in the case of "plug-in" g-formula). Nonetheless, the current state of g-formula research does currently put some constraints on the types of models we can employ. In particular, it is still an open question how to apply g-formula with continuous time models, such as a standard population PKPD model [@Braniff2026-causalER]. Accordingly, we won't attempt to treat these cases here.
+3. It is important to note that g-formula is not an approach to modeling per se, but is rather a means of deriving inferences from fitted models (or from observed means, in the case of "plug-in" g-formula). Nonetheless, the current state of g-formula research does put some constraints on the types of models we can employ. In particular, it is still an open question how to apply g-formula with continuous time models, such as a standard population PKPD model [@Braniff2026-causalER]. Accordingly, we won't attempt to treat these cases here.
 
 As a reminder, we use "exposure" in the causal inference sense throughout this chapter (see @sec-terminology and @tbl-terminology).
 
@@ -256,7 +256,7 @@ sad_std <- sad_target |>
 
 Note the *subjects* are fixed and only the *dose* changes across rows. Each
 target subject therefore appears once at every dose level. This is the
-counterfactual intervention "give everyone dose $a$" applied to the model. To develop an intution for what the `cross-join` is accomplishing in the code above, take a look at [Kat Hoffman's excellent _Visual Guide to G-computation_](https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf)
+counterfactual intervention "give everyone dose $a$" applied to the model. To develop an intuition for what the `cross-join` is accomplishing in the code above, take a look at [Kat Hoffman's excellent _Visual Guide to G-computation_](https://github.com/kathoffman/causal-inference-visual-guides/blob/master/visual-guides/G-Computation.pdf) [@Hoffman2022-gcomp-visual].
 
 #### Comparing the estimates
 
@@ -285,7 +285,7 @@ In the preceding example, the key confounding variable, weight, was continuously
 
 For didactic purposes however, it will be helpful to strip away the distraction of regression models as we begin our exploration of time-varying confounding. To do this, the following example implements the _plug-in_ g-formula, which is a version of g-formula that can be computed using only the observed  conditional means. The plug-in g-formula can only be used when all confounding variables and intervention variables are categorically valued. The following example is constructed to conform (somewhat artificially) to this requirement. The data are adapted from Table 21.1 in @Hernan2024-whatif.  
 
-In @Hernan2024-whatif , the data are presented in the form of a summary table. The essential structure of that table is preserved below, albeit using variable names that correspond more closely to a standard pharmacometric problem in oncology[^explain-design]. The original example is described as arising from a sequentially. Note that we have preserved the exorbitant sample sizes of the original example because we want to focus on issues of bias in estimation (without the distraction of precision issues, which become relevant at lower sample sizes.) 
+In @Hernan2024-whatif , the data are presented in the form of a summary table. The essential structure of that table is preserved below, albeit using variable names that correspond more closely to a standard pharmacometric problem in oncology[^explain-design]. Note that we have preserved the exorbitant sample sizes of the original example because we want to focus on issues of bias in estimation (without the distraction of precision issues, which become relevant at lower sample sizes.) 
 
 [^explain-design]: The original example is based on a hypothetical trial with sequential randomization. In our application, we won't need to assume such a design, and we won't. Our hypothetical example involves the same essential causal structure, but arising from dose changes that occur at the discretion of clinicians, rather than through stratified randomization. 
 
@@ -298,7 +298,9 @@ summ_dat <- tibble(
   N = 100 * c(24, 16, 24, 96, 48, 32, 16, 64), 
   ORR = 0.01 * rep(c(84, 52, 76, 44), each = 2)
 )
+summ_dat
 ```
+
 
 
 
@@ -334,7 +336,7 @@ variables to the usual notation as follows:
 
 Though it's not obvious (yet) these data have been constructed so that exposure has no effect on response. However, we will willfully forget this fact when it comes time to draw the DAG, because in practice we would never know the true data generating mechanism. The DAG below, adapted from Figure 20.3 of @Hernan2024-whatif, shows the assumed
 causal structure. $U$ is an unmeasured common cause of $L_2$ and $Y$ (for
-example, underlying disease severity).
+example, underlying disease severity; in many settings, patients with more adanced cancer will tend to have both lower neutrophil counts and also worse prognosis for tumor outcomes).
 
 For purposes of this example, we will focus on how to estimate the causal effect of $AUC$ on reponse (the "exposure-response" in the usual pharmacometric sense). Depending on the context, it might be sufficient to ignore $AUC$ entirely and directly estimate the "dose-response" relationship instead. However, as summarized by @Braniff2026-causalER, 
 
@@ -365,7 +367,7 @@ When we adopt this perspective (as pharmacometricians most often do), we are imp
     \node[] (U-long) at (5,2.5) {\footnotesize Unmeasured};
 
       \path
-        (D1) edge [very thick, color=blue]  (A1)
+        (D1) edge [very thick, color=gray]  (A1)
         (D2) edge [very thick, color=red]  (A2)
         (A1) edge [very thick, color=blue, bend right=35] (Y)
         (A2) edge [very thick, color=blue]  (Y)
@@ -377,7 +379,7 @@ When we adopt this perspective (as pharmacometricians most often do), we are imp
     \end{tikzpicture}
 ```
 
-In this simplified representation, $L_2$ does not appear to be a time-varying covariate. Of course, we could easily add baseline neutrophiles as $L_1$, but that would just a cosmetic change. The essential feature of the DAG that introduces time-varying confounding is the fact that $L_2$, being downstream of $A_1$ and upstream of $A_2$, plays two roles:
+In this simplified representation, $L_2$ does not appear to be a time-varying covariate. Of course, we could easily add baseline neutrophils as $L_1$, but that would just be a cosmetic change. The essential feature of the DAG that introduces time-varying confounding is the fact that $L_2$, being downstream of $A_1$ and upstream of $A_2$, plays two roles:
 
 - It is a **confounder** of $A_2$. Low neutrophils prompt a change in the
   period-2 dose ($L_2 \rightarrow D_2$), which in turn changes period-2
@@ -491,7 +493,8 @@ The two strategies give the same mean response, so the causal effect of
 
 #### All four strategies at once
 
-The same calculation for every strategy is one join followed by a grouped sum:
+The same calculation for every strategy can be achieved by joining the conditional response rates with the conditional rates of neutropenia and taking the appropriate weighted sum:
+
 
 ```{r}
 g_all <- m_Y |>
@@ -535,13 +538,13 @@ strat
 ```
 
 Within each stratum, "always high" looks better by
-`r strat$E_Y[1] - strat$E_Y[2]`, even though, by construction, exposure has no effect.
-Stratifying removes confounding of $A_2$, but $L_2$ is a collider on
+`r strat$E_Y[1] - strat$E_Y[2]`, even though, by construction, exposure has no effect. 
+
+* Stated abstractly, stratifying removes confounding of $A_2$, but $L_2$ is a collider on
 $A_1 \rightarrow L_2 \leftarrow U \rightarrow Y$. Conditioning on it opens that
-path and creates a non-causal association between $A_1$ and $Y$. High
-period-1 exposure itself pushes toward low neutrophils, so among subjects with
-the same neutrophil status, high-exposure subjects tend to have more favorable
-values of $U$, and therefore respond more often, explaining the above bias (+0.08 in "always high").
+path and creates a non-causal association between $A_1$ and $Y$.
+* Stated more specifically in the context of this application, and supposing that $U$ represents severity of disease: selecting for low neutrophil patients amounts to selecting for high exposure during period one, and also enriches the low exposure "arm" in period two with patients who have more adanced (and harder to treat) disease.  
+This induces a bias in the association between period 1 treatment and outcome  (+0.08 in "always high").
 
 The g-formula avoids both problems. It conditions on $L_2$ when estimating the
 response means (Step 2), which handles confounding of $A_2$. It then averages
@@ -570,8 +573,8 @@ g-formula for time-varying exposures. Its `gformula()` function
    and
 3. averages the predicted outcome in the simulated cohort.
 
-Step 2 replaces the exact sum over $l$ in the g-formula with a Monte Carlo
-average, so the package estimate differs from the exact value by a small
+Step 2 replaces the exact sum over $l$ in the plug-in g-formula with a model-based 
+Monte Carlo average, so the package estimate differs from our plug-in estimates by a small
 simulation error.
 
 #### Long-format data
@@ -622,7 +625,7 @@ at `TIME = 1` it equals $A_1$. The package creates it from the `histories` and
 
 The model for $A_2$ is not part of the g-formula for a static strategy, since
 the intervention overrides $A_2$. `gformula()` still requires it because it
-also simulates the *natural course* (no intervention), which serves as a check
+also simulates the *natural course* (no intervention to prevent dose adjustments that have naturally occured in the observed data), which serves as a check
 on the models.
 
 We compare two static strategies, "always high" (`HIGHAUC = 1` at both times) and
@@ -711,9 +714,8 @@ Setting `nsamples` to a positive number adds bootstrap confidence intervals.
 The advantage of parametric g-formula is that it does not rely on cells. With continuous
 covariates, many time points or many covariates, cells become sparse or empty[^positivity],
 and the hand calculation is no longer feasible. Unsaturated parametric models
-then smooth over the sparse cells. The price is that the estimate is valid only
-if those models are correctly specified, in addition to the identifying
-assumptions.
+leverage functional relationships to provide a basis for prediction over sparse cells and/or the continuous predictors. The price for this ability to predict over sparsely studied conditions is that the estimate is valid only
+if the parametric forms in those statistical models are correctly specified. The validity also depends on the identifying causal assumptions, and these assumptions are required both for the "plug-in" and parametric flavors of g-formula. 
 
 [^positivity]: The occurrence of "empty cells" is referred to in the causal inference literature as a violation of "positivity". To properly address this topic it would be necessary to distinguish several different types of positivity violations. For present purposes we avoid these nuances simply rest with the obvious point that, depending on the available data, parametric assumptions may need to be made in order to estimate all quantities of interest. 
 
