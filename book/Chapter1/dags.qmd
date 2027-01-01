@@ -20,23 +20,24 @@ In the context of causal inference, DAGs consist of nodes, representing variable
 
 ## DAG conventions in this book
 
-Our graphical conventions in this book are intended to be similar to those used in the popular "dagitty" web application (@Textor2016-sb), but with some modifications to better support readers who are red-green colorblind. The conventions we will use are: 
+Our graphical conventions in this book are intended to be similar to those used in the popular "dagitty" web application (@Textor2016-sb), but with some modifications to better support readers who are red-green colorblind. 
+
+![Basic confounding DAG drawn with dagitty conventions.](fig/img1-confounding.png){#fig-confounding-dagitty width=80% fig-align="center"}
+
+The conventions we will use are: 
 
 * The pathway(s) of causal dependence that we wish to quantify will be shown in blue (whereas in dagitty they show in green). 
-* We won't graphically distinguish between treatment nodes, outcome nodes, and other nodes. However, the previous convention makes it clear how to identify the treatment and outcome nodes, by determining where the blue arrows originate and terminate. 
+* In general, we won't graphically distinguish between treatment variables, outcome variables, and other variables. It will usually be possible to identify treatment and outcome variables by noting where the blue arrows originate and terminate. 
 * Biasing pathways (or unblocked "backdoor paths" to use the technical term that we will discuss later) will be shown in red. 
-* Adjusted variables (variables that we control for in our analyses) will be depicted with rectangle-shaped nodes. 
+* Adjusted variables (variables that we control for in our analyses) will be depicted with rectangle-shaped nodes. We will say more later about what it means to "adjust for" a variable. 
 * Causal dependencies that are neither biasing nor of direct interest will be depicted in gray (or "grey", if you prefer).
 * Dashed lines to represent potential causal dependencies of a more speculative nature. 
 
-We illustrate these conventions in comparison to dagitty conventions in the following figures: 
 
-
-![Confounding DAG drawn with dagitty conventions.](fig/img1-confounding.png){#fig-confounding-dagitty width=80% fig-align="center"}
 
 ```{r, echo = FALSE}
 #| label: fig-confounding-book
-#| fig-cap: 'The same confounding DAG drawn with the conventions of this book. The causal path of interest ($D \to R$) is blue and the backdoor path through $L$ is red.'
+#| fig-cap: 'A basic confounding DAG drawn with the conventions of this book. The causal path of interest ($D \to R$) is blue and the backdoor path through $L$ is red.'
 #| engine: tikz
 #| fig-ext: png
 #| fig-dpi: 300
@@ -76,16 +77,22 @@ If we then wish to depict the same relationships, but with adjustment for $L$, w
     \end{tikzpicture}
 ```
 
+::: {.callout-note collapse="false"}
+## Technical note: what lurks behind our letters
+
+We noted in the previous chapter that the letter *A* is often used in causal inference to denote the "exposure" or "treatment" variable. This is easily remembered if you think of *A* as an abbreviation for "action" or "assignment". The meaning of *L*, as seen in the two previous figures, is a bit more opaque. In Jamie Robins' original paper on g-formula [@Robins1986-gformula], *L* was used to denote *longitudinal* variables involved in confounding, but since then it has come to denote a confounding variable more generally (it may help to think of *L* as a "lurking" variable). One last letter for now: in the following DAGs we will follow another common convention, using *U* to denote unknown and/or unmeasured variables. 
+:::
+
 ## Examples of DAGs in Pharmacometrics
 
 ### Dose-Response in an Individual Randomized Controlled Trial
 
-From a causal perspective, the distinctive feature of a randomized controlled trial (RCT) is the the randomized intervention doesn't have any causal antecedents, or parents. In the following figure representing a dose-randomized trial, this is represented graphically by the absence of any arrows going into dose $D$. On the other hand, there may be many factors, some measured (represented below by $L$) and some unmeasured (represented below by $U$), that affect the response: 
+From a causal perspective, the distinctive feature of a randomized controlled trial (RCT) is that the randomized intervention doesn't have any causal antecedents, or parents. In the following figure representing a dose-randomized trial, this is represented graphically by the absence of any arrows going into dose $D$. On the other hand, there may be many factors, some measured (represented below by $L$) and some unmeasured (represented below by $U$), that affect the response: 
 
 
 ```{r, echo=FALSE}
 #| label: fig-rct-precision
-#| fig-cap: 'Randomized controlled trial with a precision covariate $L$. There is no arrow from $L$ to $D$.'
+#| fig-cap: 'Randomized controlled trial with a precision covariate $L$. Randomization ensures that there are no arrows from $U$ to $D$ or from $L$ to $D$.'
 #| engine: tikz
 #| fig-ext: png
 #| fig-dpi: 300
@@ -111,9 +118,7 @@ Strictly from a causal inference perspective, there would be no need to adjust f
 
 ### Exposure as a Mediator of Dose-Response
 
-In pharmacometrics, a common causal structure links dose $D$ to an exposure metric $E$
-(e.g. AUC or $C_\text{max}$) and then to a response $R$.
-The following DAGs illustrate three important variants of this structure.
+In pharmacometrics, a common causal structure links dose $D$ to an exposure metric $E$ (e.g. AUC or $C_\text{max}$) and then to a response $R$. The following DAGs illustrate three important variants of this structure.
 
 In the simplest case, the effect of $D$ on $R$ is fully mediated by $E$.
 A mediator is a node on the pathway between intervention and outcome.
@@ -142,10 +147,7 @@ A direct path from $D$ to $R$ (bypassing $E$) can be added to capture effects no
 through the measured exposure.
 The total causal effect of $D$ on $R$ then decomposes as:
 $$\text{Total effect} = \text{Direct effect } (D \to R) + \text{Indirect effect } (D \to E \to R).$$
-This distinction matters in practice: when the measured exposure (e.g. plasma AUC) is a poor
-proxy for exposure at the site of action — such as the brain or lungs — the D-to-E-to-R path
-alone may not capture the full effect of dose on response.
-In such settings, estimating the total effect of $D$ on $R$ directly is a more easily defensible (albeit less informative) goal.
+Arguably, *all* effects of a dose are mediated by *some* type of exposure, but the question is whether they are mediated by the types of exposure that are measured and analyzed. For example, the effect of an oral dose of metformin on GLP-1 secretion is mediated by both direct intestinal exposure (i.e. to drug that has not passed through systemic circulation), and plausibly also through indirect intestinal exposure to drug that has passed through systemic circulation. In this case, exposure-response analyses based on plasma $AUC$ could provide a biased estimate of the total drug effect, and a dose-response analysis may be more defensible. 
 
 ```{r, echo=FALSE}
 #| label: fig-der-direct
@@ -169,7 +171,7 @@ In such settings, estimating the total effect of $D$ on $R$ directly is a more e
 
 ### Exposure-Response
 
-In some cases, e.g. for many systemically acting small molecules, there may be good reason to believe that systemic exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by @Braniff2026-causalER.
+In some cases, e.g. systemically acting drugs, there may be good reason to believe that measured exposure fully mediates the effect of dose on response. When this is in fact the case, it will often be of interest to characterize the effect of exposure on response because, as summarized by @Braniff2026-causalER:
 
 > While dose is a natural intervention variable, dose–response inference is specific to the formulation, regimen, and delivery mechanism studied and does not generalize readily across many design dimensions relevant to development. A key contribution of ER analysis is the decomposition of the dose-exposure-response relation into two separable questions: is the dose achieving adequate exposure, and is that exposure sufficient to drive response? This decomposition enables modular optimization so that formulation, regimen, and delivery can be modified while maintaining clear exposure targets, guiding development across changing phases and populations.
 
@@ -205,6 +207,7 @@ background cardiovascular risk driven by body weight.
     \end{tikzpicture}
 ```
 
+In simple cases, confounding of this nature can be eliminated, or at least mitigated, by adjusting for body weight in the exposure-response analysis. We will say more about the specifics of adjustment when we get to our chapters on g-formula and propensity weighting; for now we will simply presume that some sort of analytic adjustment can be used to block the biasing path, a presumption that we represent graphically as follows: 
 
 ```{r, echo=FALSE}
 #| label: fig-der-adjusted
@@ -227,6 +230,26 @@ background cardiovascular risk driven by body weight.
         ;
     \end{tikzpicture}
 ```
+
+## DAGs are for illumination, not for support
+
+> I shall try not to use statistics as a drunken man uses lamp-posts, for support rather than for illumination.
+> 
+> ::: {style="text-align: right"}
+> --- Andrew Lang
+> :::
+
+The simple DAG examples above may already prompt legitimate concern: 
+
+- How would we ever know for sure if we had full mediation? 
+- How would we ever know for sure whether unknown variables are confounding the relationship between exposure and response?
+- In general: how would we ever know that a given DAG is correct? 
+
+It should go without saying that no proposition is ever made more credible simply by writing it on a piece of paper, or by representing it as a DAG on a computer screen[^bad-dag-users]. The point of writing down our assumptions is not to make them any more or less true, but almost the opposite: to expose them to critique, and to ensure that we are reasoning carefully from them. DAGs will improve the quality of our science when they are used as a lamp for illumination; they will accomplish exactly the opposite if they are used as a lamp-post for support.   
+
+[^bad-dag-users]: This _should_ go without saying, but it needs to be said. Unfortunately some authors, perhaps unwittingly and perhaps nefariously, do in fact use DAGs to hide implausible assumptions under a veneer of technical formality.   
+
+Whether one is establishing an exposure range to guide dosing, or leveraging a bridging biomarker for pediatric extrapolation, or using a bioequivalence argument to justify a change in formulation, one would be hard-pressed to find a consequential pharmacometric argument that does not already implicitly rely on causal assumptions. By itself, drawing a DAG won't make those evidential arguments any more or less legitimate, but it will clarify the strengths and weaknesses of the arguments we are already making. 
 
 
 
